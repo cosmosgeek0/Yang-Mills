@@ -1,0 +1,911 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+ pdftitle={Uniform conditional Haar mixing in Wilson lattice gauge theory},
+ pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in}}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\title{Uniform conditional Haar mixing in Wilson lattice gauge theory\\[0.4em]
+\large Quantitative path estimates and limits of spatial-shift mass diagnostics}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{2 December 2026}
+
+\renewcommand{\ttdefault}{\rmdefault}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a self-contained quantitative estimate for thin path holonomies under the
+full Wilson lattice gauge measure. For a compact connected gauge group, conditioning
+on the complement of a plaquette-independent set of links gives path densities
+within $C(1+\beta)^{\dim G/2}\exp[-c(k-2)/(1+\beta)]$ of Haar measure, where $k$
+links remain available for integration. The constants are independent of the
+volume and the exterior configuration. The proof combines a Fisher-information
+bound with no representation-dimension factor on every irreducible Fourier
+matrix with two endpoint
+$L^2$ estimates. We obtain joint density and conditional-prediction bounds for
+growing path collections and an exact $SU(2)$ witness for the order-$\beta$ mixing
+scale. These estimates refine an established conditional-link mechanism for
+perimeter upper bounds. We also verify a vacuum-normalized spatial-twist bound
+for the model with only three plaquette orientations, attributing its effective
+Polyakov-loop reduction to prior work. Massive free-field calculations and a
+retained-covariance identity show why neither result proves a neutral physical
+mass gap. A later winding-entropy calculation is retained with its precise,
+unnormalized scope. No four-dimensional continuum mass-gap theorem is claimed.
+\end{abstract}
+
+\section{Scope, model, and main result}
+
+The full target is a nontrivial four-dimensional Yang--Mills quantum field theory
+on $\mathbb R^4$, for every compact simple gauge group, with a strictly positive
+physical mass gap as specified by Jaffe and Witten \cite{JW}. This manuscript
+recovers a restricted theorem from a research archive and supplies its complete
+proof. It does not provide a solution to that target. In particular, its bare
+holonomy estimates cannot be identified with the spectrum of the neutral
+continuum Hamiltonian.
+
+Let $G$ be a compact connected Lie group of positive dimension $m$, with normalized
+Haar measure and a fixed bi-invariant Riemannian metric. Let
+$\rho:G\to U(d_\rho)$ be a fixed faithful finite-dimensional representation and set
+\begin{equation}\label{eq:f}
+ f(g)=\frac{\operatorname{Re}\Tr\rho(g)}{d_\rho}.
+\end{equation}
+Faithfulness is a natural convention for the Wilson action. The main finite
+estimate below only needs the displayed smooth character action. Choose an
+orthonormal Lie algebra basis $X_1,\ldots,X_m$ and write
+\begin{equation}\label{eq:casimir}
+ C_\rho=\frac1{d_\rho}\Tr\left(-\sum_{\alpha=1}^m d\rho(X_\alpha)^2\right),
+ \qquad c_* =\min_{\pi\in\widehat G,\,\pi\ne\one}c_\pi>0.
+\end{equation}
+Here $\widehat G$ is the set of irreducible unitary representations and
+$-\sum_\alpha d\pi(X_\alpha)^2=c_\pi I$. The positivity of $c_*$ follows from the
+positive first nonzero eigenvalue of the Laplacian on a compact connected group.
+No assumption on the center of $G$ is used.
+
+On a finite four-dimensional hypercubic lattice, use one variable $U_e\in G$ for
+each positively oriented link and put $U_{e^{-1}}=U_e^{-1}$. We allow fixed
+exterior links or periodic boundaries, provided each plaquette has four distinct
+links and each free link meets at most six plaquettes. For example, rectangular
+tori with all periods at least three meet these conditions. The measure is
+\begin{equation}\label{eq:Wilson}
+ \dd\mu_\beta(U)=Z_\beta^{-1}
+ \exp\left\{\beta\sum_p f(U_p)\right\}\prod_{e\ \mathrm{free}}\dd U_e,
+ \qquad \beta>0.
+\end{equation}
+Every orientation is present in \eqref{eq:Wilson}. Replacing $f$ by $f-1$ changes
+only a common partition-function factor and gives the same probability measure.
+
+A set $S$ of free, unoriented links is called \emph{plaquette independent} when
+no plaquette contains two of its members. Let $\mathcal R$ be the sigma algebra
+of all unreserved links, that is, the links outside $S$. Consider ordered path
+holonomies $H_1,\ldots,H_M$. Assume each path uses a disjoint subset $S_j\subset S$
+of $k_j\ge2$ reserved links, uses each of these exactly once, and uses no reserved
+link assigned to another path. All other factors of each holonomy are
+$\mathcal R$-measurable. Paths may share unreserved links. Inverse orientations
+are allowed.
+
+\begin{theorem}[Uniform conditional path mixing]\label{thm:main}
+For the measure \eqref{eq:Wilson} and the geometry just specified, the conditional
+law of $(H_1,\ldots,H_M)$ given $\mathcal R$ has a density
+$\prod_{j=1}^M p_{j,\mathcal R}(h_j)$ relative to product Haar measure. There is a
+constant $K$, depending only on $G$, $\rho$ and the metric, such that
+\begin{equation}\label{eq:eps-exact}
+ \norm{p_{j,\mathcal R}-1}_\infty\le\varepsilon_j,
+ \qquad
+ \varepsilon_j=K(1+\beta)^{m/2}
+ \left(\frac{6\beta C_\rho}{6\beta C_\rho+c_*}\right)^{(k_j-2)/2}.
+\end{equation}
+The estimate holds for every exterior configuration. In particular, for constants
+$K,c>0$ with the same dependencies,
+\begin{equation}\label{eq:eps-simple}
+ \varepsilon_j\le K(1+\beta)^{m/2}
+ \exp\left[-\frac{c(k_j-2)}{1+\beta}\right].
+\end{equation}
+If $\varepsilon=\max_j\varepsilon_j<1$, then
+\begin{equation}\label{eq:product-bound}
+ (1-\varepsilon)^M\le\prod_jp_{j,\mathcal R}(h_j)
+ \le(1+\varepsilon)^M.
+\end{equation}
+Set $\eta=(1+\varepsilon)^M-1\le e^{M\varepsilon}-1$. Whenever $\eta<1$, every
+integrable complex $\mathcal R$-measurable random variable $F$ satisfies
+\begin{equation}\label{eq:predictor}
+ \norm{\E[F\mid H_1,\ldots,H_M]-\E F}_\infty
+ \le \frac{2\eta}{1-\eta}\E|F|.
+\end{equation}
+The constants do not depend on the lattice volume, boundary values, or paths.
+The dependence on the number of paths is explicitly retained in $\eta$.
+\end{theorem}
+
+This theorem has a use independent of a mass-gap conjecture. It quantifies the
+information that bare path products can retain about an observable outside a
+reservable part of their support. It is valid for the interacting Wilson measure,
+without a small-coupling expansion, a semiclassical approximation, or a continuum
+construction. In higher lattice dimension, replace six by $2(d-1)$.
+
+The perimeter-upper-bound mechanism is established prior work. Simon and Yaffe
+\cite{SY} used a charged transfer comparison. Chatterjee \cite[Lemmas 12.1--12.3]{Ch}
+used conditional link contraction and independence along a straight side. The
+contribution retained here is an explicit coupling-dependent, all-irreducible
+Fourier estimate and its joint-density and prediction consequences. We do not
+claim priority for every constituent inequality or an exhaustive novelty search.
+
+\section{Proof of the conditional mixing theorem}
+
+\subsection{Fisher information and Fourier matrices}
+
+For a smooth function $F$ define
+$D_XF(g)=\left.\frac{\dd}{\dd t}F(ge^{tX})\right|_{t=0}$, and set
+$\Delta=\sum_\alpha D_{X_\alpha}^2$. Haar integration by parts applies to these
+derivatives. For a positive $C^2$ probability density $w$ let
+\begin{equation}\label{eq:fisher}
+ I(w)=\int_G|\nabla\log w|^2w\dd g.
+\end{equation}
+
+\begin{lemma}\label{lem:fisher}
+For every nontrivial $\pi\in\widehat G$,
+\begin{equation}\label{eq:fisher-matrix}
+ \norm{\int_G\pi(g)w(g)\dd g}_{\op}^2
+ \le\frac{I(w)}{I(w)+c_\pi}.
+\end{equation}
+The density need not be a class function.
+\end{lemma}
+\begin{proof}
+Put $M=\int\pi(g)w(g)\dd g$. Choose a unit vector $u$ attaining
+$\norm{M^*u}=\norm M_\op$, and let $F(g)=\pi(g)^*u$ and $v=M^*u$.
+Then $D_XF=-d\pi(X)F$. Since $\int D_Xw=0$, integration by parts gives
+\[
+ d\pi(X)v=\int_G(F-v)D_X\log w\,w\dd g.
+\]
+Vector Cauchy--Schwarz in each Lie direction, followed by summation, yields
+\[
+ c_\pi\norm v^2\le I(w)\E_w\norm{F-v}^2
+ =I(w)(1-\norm v^2),
+\]
+because $\norm{F(g)}=1$. Rearrangement proves \eqref{eq:fisher-matrix}.
+\end{proof}
+
+The elementary group-integration argument is stated in full to make clear that
+neither dimension factors nor a central-character hypothesis enter.
+
+\subsection{Uniform single-link estimates}
+
+Condition on all other links of a reserved link. By cyclicity of the trace and
+$f(g^{-1})=f(g)$ its density has the form
+\begin{equation}\label{eq:conditional}
+ w(g)=\frac{e^{\Phi(g)}}{\int_Ge^\Phi\dd g},
+ \qquad \Phi(g)=\beta\sum_{i=1}^r f(gS_i),\quad r\le6,
+\end{equation}
+with fixed staple products $S_i\in G$. The positive matrix
+$Q_\rho=-\sum_\alpha d\rho(X_\alpha)^2$ commutes with $\rho(G)$, and
+\[
+ |\Delta f(g)|
+ =d_\rho^{-1}|\operatorname{Re}\Tr(Q_\rho\rho(g))|
+ \le d_\rho^{-1}\Tr Q_\rho=C_\rho.
+\]
+Consequently
+\begin{equation}\label{eq:I-Wilson}
+ I(w)=-\int_G\Delta\log w\,w\dd g
+ =-\int_G\Delta\Phi\,w\dd g\le6\beta C_\rho.
+\end{equation}
+The first equality is integration of $\operatorname{div}(w\nabla\log w)$.
+Lemma~\ref{lem:fisher} gives, on every nontrivial Fourier block,
+\begin{equation}\label{eq:r}
+ \norm{\widehat w(\pi)}_\op\le r_\beta,
+ \qquad r_\beta=\left(\frac{6\beta C_\rho}{6\beta C_\rho+c_*}\right)^{1/2}.
+\end{equation}
+
+There is also a uniform bound on the endpoint densities. Smoothness of the fixed
+action and compactness give $|\nabla^2\Phi|\le C\beta$. At a global maximum $g_0$
+the gradient vanishes. For $g$ in a sufficiently small geodesic ball,
+\[
+ \Phi(g)\ge\Phi(g_0)-C\beta\,d(g,g_0)^2/2.
+\]
+Normalized Haar volume of a ball of radius $r$ is at least $c_0r^m$ for
+$0<r\le r_0$. Choosing $r$ a fixed multiple of $(1+\beta)^{-1/2}$ gives
+\begin{equation}\label{eq:cap}
+ \int_Ge^\Phi\dd g\ge c_1(1+\beta)^{-m/2}e^{\Phi(g_0)},
+ \qquad
+ \norm w_\infty\le C_1(1+\beta)^{m/2}.
+\end{equation}
+Thus $\norm w_2\le C_1^{1/2}(1+\beta)^{m/4}$.
+This argument allows multiple maxima and arbitrary frustrated staples.
+
+\subsection{Ordered products and joint densities}
+
+Since no plaquette meets two reserved links, every term of the action depending
+on $S$ depends on a single member of $S$. The conditional law therefore factors
+exactly. Along one path, deterministic intervening factors are absorbed into
+left or right translations of its link densities. An inverse link replaces a
+density by its image under inversion. These operations preserve Haar norms and
+the operator norms of its Fourier matrices.
+
+The resulting path density $p$ is a convolution of $k$ such densities.
+Convolution by any of them preserves constants and, by Peter--Weyl theory and
+\eqref{eq:r}, has norm at most $r_\beta$ on $L^2_0(G)$. Reserve the first and last
+factors for smoothing. Young's inequality gives
+\begin{align}
+ \norm{p-1}_\infty
+ &\le\norm{w_1-1}_2\,r_\beta^{k-2}\,\norm{w_k-1}_2\notag\\
+ &\le C_1(1+\beta)^{m/2}r_\beta^{k-2}.\label{eq:sandwich}
+\end{align}
+The subtraction is justified by the identity
+$p-1=(w_1-1)*w_2*\cdots*w_{k-1}*(w_k-1)$.
+Noncommutativity changes the Fourier multiplication order, not this norm bound.
+Finally, $\log(1+x)\ge x/(1+x)$ applied to $-\log r_\beta$ proves
+\eqref{eq:eps-simple}, with fixed positive constants.
+
+Different path products use disjoint sets of independent conditional variables,
+so their conditional density is a product. This proves \eqref{eq:product-bound}.
+The larger of the two deviations from one is the upper deviation, because
+$(1+\varepsilon)^M+(1-\varepsilon)^M\ge2$.
+
+For completeness, write $p(R,h)$ for this conditional density, where $R$ denotes
+the exterior, and put
+\[
+ q(h)=\E[p(R,h)],\qquad n_F(h)=\E[F(R)p(R,h)].
+\]
+Then $|q-1|\le\eta$, $|n_F-\E F|\le\eta\E|F|$, and $q\ge1-\eta$.
+The conditional expectation is $n_F/q$, so
+\[
+ \abs{n_F/q-\E F}
+ \le\frac{\eta\E|F|+\eta|\E F|}{1-\eta}.
+\]
+This proves \eqref{eq:predictor} and completes Theorem~\ref{thm:main}.
+
+\section{Consequences, geometry, and sharpness}
+
+\subsection{Wilson-loop bounds with their normalization retained}
+
+For a nontrivial irreducible $\pi$, use the normalized loop
+$W_\pi(C)=d_\pi^{-1}\Tr\pi(U_C)$. If a loop admits $k$ reserved links as above,
+single-link conditioning and submultiplicativity give the stronger
+representation-specific estimate
+\begin{equation}\label{eq:perimeter}
+ |\E W_\pi(C)|\le
+ \left(\frac{6\beta C_\rho}{6\beta C_\rho+c_\pi}\right)^{k/2}.
+\end{equation}
+Indeed, integrate each reserved matrix once and leave the intervening matrices
+unitary. The normalized trace has modulus at most the product of the resulting
+operator norms. Multiplication by an exterior-measurable source $F$ gives the
+same right side times $\E|F|$.
+
+A nonwrapping coordinate rectangle with side lengths $R,T$ has a straight side
+of $k=\max(R,T)$ distinct links. No two of these links share an elementary
+plaquette. Thus \eqref{eq:perimeter} is a perimeter upper bound with exponent
+at least $c(R+T)/(1+\beta)$ after adjusting $c$. On periodic lattices this
+assertion requires the side to contain distinct links; the geometric hypothesis
+of Theorem~\ref{thm:main} is the definitive condition.
+
+The same proof holds in any infinite-volume Gibbs measure at fixed $\beta$ by
+conditioning on this finite link set. No uniqueness or interchange of volume
+limits is needed. This is a volume-uniform bound on a bare loop. It is neither
+an area law nor a bound on the lowest neutral excitation energy.
+
+\subsection{Growing collections and thin-grid prediction}
+
+\begin{corollary}\label{cor:mesh}
+Let $n\to\infty$, $\beta_n\le C\log n$, and let there be at most $Cn^p$ paths,
+for a fixed $p$. Suppose each has at least $k_n$ reservable links and
+\begin{equation}\label{eq:scaling}
+ \frac{k_n}{(1+\beta_n)\log n}\longrightarrow\infty.
+\end{equation}
+Then the conditional and unconditional joint densities tend to product Haar
+in $L^\infty$, faster than every inverse power of $n$. If $F_n$ is measurable
+outside the reserves and $\E|F_n|\le Cn^q$ for some fixed $q$, its centered
+conditional predictor from the path products tends to zero at the same
+superpolynomial rate.
+\end{corollary}
+\begin{proof}
+The logarithm of $M\varepsilon$ is bounded above by
+$O(\log n)+\frac m2\log(1+\beta_n)-ck_n/(1+\beta_n)$.
+Condition \eqref{eq:scaling} makes this smaller than $-A\log n$ for every fixed
+$A$ eventually. Apply \eqref{eq:product-bound} and \eqref{eq:predictor}.
+\end{proof}
+
+Here is an explicit geometry. In an axis-aligned coarse grid with segment
+lengths between $b_n$ and $2b_n$ fine steps, reserve every segment edge except
+its first and last. For $b_n\ge4$, a plaquette cannot contain two reserved edges.
+Parallel distinct grid lines are separated by at least $b_n$; perpendicular
+conflicts can occur only at a coarse vertex, where the buffers remove them.
+Remove also all links in the support of a chosen local source. A source using
+at most $q_0$ links leaves $k_n\ge b_n-2-q_0$. Taking
+$b_n\asymp(\log n)^3$ satisfies \eqref{eq:scaling}, while the physical coarse
+spacing $(L/n)b_n$ tends to zero at each fixed $L$.
+
+For a sum of source monomials, different monomials can use different reserves.
+Each estimates the signed density of the same coarse variable. The triangle
+inequality therefore applies if the sum of coefficient-weighted absolute
+$L^1$ norms has a polynomial bound and every monomial admits the same lower
+bound $k_n$ on its reserved links. No assertion that every renormalized
+continuum field has such a realization is required for this corollary.
+
+There is a useful finite-volume application to all straight temporal Polyakov
+holonomies. Properly color the spatial nearest-neighbor graph with at most seven
+colors, using the elementary greedy coloring bound for degree six. At a vertex
+of color $j$, reserve temporal links whose time coordinate equals $j$ modulo
+seven. Two neighboring lines never reserve the same time coordinate, so no
+temporal plaquette contains two reserves. Each of the $n^3$ lines has at least
+$\lfloor n_t/7\rfloor$ reserves. Hence their entire conditional matrix-valued
+holonomy array approaches product Haar whenever
+\[
+ n^3(1+\beta)^{m/2}
+ \exp[-c(\lfloor n_t/7\rfloor-2)/(1+\beta)]\longrightarrow0.
+\]
+The construction works for odd as well as even spatial periods. It concerns
+bare holonomies with their ultraviolet dependence intact.
+
+\subsection{The order of the mixing scale is necessary}
+
+\begin{proposition}[$SU(2)$ sharpness witness]\label{prop:sharp}
+For fundamental $SU(2)$ on a nondegenerate four-dimensional periodic lattice,
+an allowed exterior with all
+unreserved links equal to the identity makes independent reserved links have
+density proportional to $e^{6\beta\cos\theta}$. For a product of $k$ such links,
+\begin{gather}\label{eq:sharp}
+ \E\left[\tfrac12\Tr H\mid\mathcal R=I\right]
+ =\left(\frac{I_2(6\beta)}{I_1(6\beta)}\right)^k,\\[-0.2em]
+ \beta\longrightarrow\infty,\quad\frac{k}{\beta}\longrightarrow\tau<\infty
+ \ \Longrightarrow\ \E[\tfrac12\Tr H\mid\mathcal R=I]
+ \longrightarrow e^{-\tau/4}.\notag
+\end{gather}
+In particular, a uniform conditional Haar-mixing theorem cannot replace the
+order-$\beta$ mixing length by $o(\beta)$.
+\end{proposition}
+\begin{proof}
+For class functions, normalized $SU(2)$ Haar measure is
+$(2/\pi)\sin^2\theta\dd\theta$, $0\le\theta\le\pi$. Thus
+$z(t)=\int e^{t\cos\theta}\dd g=2I_1(t)/t$. Differentiation, or integration
+by parts in $\theta$, gives $z'(t)/z(t)=I_2(t)/I_1(t)$.
+Centrality and Schur's lemma make the fundamental matrix mean this scalar times
+the identity, so independence proves the first formula. At large $t$, set
+$\theta=y/\sqrt t$ in the Haar integral. The limiting radial weight is
+$y^2e^{-y^2/2}\dd y$, with mean $y^2=3$. Taylor expansion on a fixed shrinking
+neighborhood and exponentially small tails give
+\[
+ I_2(t)/I_1(t)=1-3/(2t)+O(t^{-2}).
+\]
+Taking logarithms at $t=6\beta$ proves the limit. The chosen exterior need not
+be typical to test an assertion uniform over every exterior.
+\end{proof}
+
+\begin{remark}[Connectedness]
+The theorem cannot be silently extended to disconnected groups through the
+Lie-algebra Casimir. For $G=SU(2)\times\mathbb Z_2$ and
+$\rho(g,s)=\operatorname{diag}(g,s)$, the normalized Wilson action separates as
+$f(g,s)=(\Tr g+s)/3$. In the identity exterior the sign of a link has mean
+$\tanh(2\beta)$, since there are six staples. Its gap from one is of order
+$e^{-4\beta}$, not $1/\beta$. This is an exact conditional counterexample to
+that group extension, not a statement about the physical gap of the full model.
+\end{remark}
+
+\section{A normalized spatial-twist estimate in a restricted model}
+
+The latest archive also contains an exactly integrable test with only the
+plaquette orientations $02,12,23$ active. This is the zero-spatial-coupling
+Polyakov-loop model when $x_2$ is treated as the privileged periodic direction.
+Its reduction is known, for example from
+Borisenko--Chelnokov--Voloshyn \cite[Eqs.~(2)--(3)]{BCV}. We give the quantitative
+twist estimate to specify exactly what this later result establishes.
+
+Let the spatial periods be $n$ and the temporal period be $n_t$, all at least
+three. Identify $(n_t,x)$ with $(0,x+s)$, where $s\in(\mathbb Z/n\mathbb Z)^3$.
+This is a translation in the temporal gluing, not a center twist. Set
+\[
+ V=n^3n_t,\quad A=nn_t,\quad N=n^2,\quad M=n_tn^2,
+ \qquad z_\beta=\int_Ge^{\beta f(g)}\dd g.
+\]
+For the normalized one-plaquette kernel define
+\begin{equation}\label{eq:q}
+ k_\beta(g)=e^{\beta f(g)}/z_\beta
+ =\sum_{\lambda\in\widehat G}d_\lambda q_\lambda\chi_\lambda(g),
+ \qquad q_\lambda=\frac1{d_\lambda}\int k_\beta\overline{\chi_\lambda}\dd g.
+\end{equation}
+These coefficients are real and nonnegative, with $q_\one=1$. Indeed,
+$f=(\chi_\rho+\chi_{\bar\rho})/(2d_\rho)$, and expanding its exponential gives
+nonnegative character multiplicities. Inversion symmetry gives reality.
+The estimates already proved, now for a single plaquette, and Parseval give
+\begin{equation}\label{eq:epsilon-cylinder}
+ \epsilon_n:=\sum_{\lambda\ne\one}d_\lambda^2q_\lambda^n
+ \le C(1+\beta)^{m/2}e^{-c(n-2)/(1+\beta)},\qquad n\ge2.
+\end{equation}
+Using six as the incidence bound only enlarges constants. This supplies the
+needed bound without assuming heat-kernel domination.
+
+\begin{lemma}[Cylinder integration]\label{lem:cylinder}
+For consistently oriented boundary products $X,Y$, integration of the $n$
+transverse links of a complete $n$-plaquette strip gives
+\begin{equation}\label{eq:cylinder}
+ K_n(X,Y)=\sum_\lambda q_\lambda^n
+ \chi_\lambda(X)\overline{\chi_\lambda(Y)},
+ \qquad |K_n(X,Y)-1|\le\epsilon_n.
+\end{equation}
+The integral here uses $k_\beta$ per face. The kernel is positive as an integral
+of positive face weights, and $\int K_n(X,Y)\dd Y=1$.
+\end{lemma}
+\begin{proof}
+Expand each face as in \eqref{eq:q}. Each strip link meets two faces in opposite
+orientations. Matrix-element orthogonality forces the two labels to agree and
+supplies $1/d_\lambda$. Iterating around the strip propagates a single label;
+the $n$ factors $d_\lambda$ from the face coefficients cancel the $n$ link
+denominators, leaving the two boundary characters. No boundary matrices are
+commuted. The bound follows from $|\chi_\lambda|\le d_\lambda$.
+Absolute convergence follows from \eqref{eq:epsilon-cylinder}; direct positivity
+and the final integral identity follow respectively from the original integral
+and character orthogonality.
+\end{proof}
+
+Let $Z_s^{02}$ and $Z_s^\star$ denote the partition functions with just $02$, or
+with $02,12,23$, respectively. All active faces have coefficient $\beta$.
+Write $R_s^a=Z_s^a/Z_0^a$ for $a=02,\star$.
+
+\begin{theorem}[Restricted twist comparison]\label{thm:star}
+If $\epsilon_n<1$, then for every spatial shift $s$,
+\begin{equation}\label{eq:star-ratio}
+ \left|\log\frac{R_s^\star}{R_s^{02}}\right|
+ \le\delta_n,
+ \qquad
+ \delta_n=2M\log\frac{1+\epsilon_n}{1-\epsilon_n}.
+\end{equation}
+Moreover, if $\ell$ is the order of $(s_1,s_3)$ in $(\mathbb Z/n\mathbb Z)^2$ and
+$S_B=\sum_\lambda q_\lambda^B$, then
+\begin{equation}\label{eq:sheet}
+ R_s^{02}=\frac{S_{\ell A}^{N/\ell}}{S_A^N}
+ =\left(\sum_\lambda p_\lambda^\ell\right)^{N/\ell},
+ \qquad p_\lambda=q_\lambda^A/S_A.
+\end{equation}
+For the corresponding normalized physical momentum law,
+\begin{equation}\label{eq:star-momentum}
+ \Prob_\star(P\ne0)
+ \le C N(1+\beta)^{m/2}e^{-c(A-2)/(1+\beta)}+\delta_n.
+\end{equation}
+Both partition functions are exactly independent of $s_2$.
+\end{theorem}
+\begin{proof}
+Condition first on all $0$- and $2$-direction links. The $12$ faces split into
+$M$ rings along $x_2$, each using a disjoint set of $1$-direction links. Lemma
+\ref{lem:cylinder} bounds each normalized ring integral between
+$1-\epsilon_n$ and $1+\epsilon_n$. The $23$ rings use disjoint $3$-direction
+links and can be integrated first with the same bound. Therefore
+\begin{equation}\label{eq:star-squeeze}
+ z_\beta^{2V}(1-\epsilon_n)^{2M}Z_s^{02}
+ \le Z_s^\star\le
+ z_\beta^{2V}(1+\epsilon_n)^{2M}Z_s^{02}.
+\end{equation}
+Apply this also at $s=0$ and divide. The identical $z_\beta^{2V}$ cancels, giving
+\eqref{eq:star-ratio} with the same vacuum normalization.
+
+For the $02$ model, the transverse $(x_1,x_3)$ sheets are permuted in cycles of
+length $\ell$. Each cycle forms an oriented two-dimensional torus with $\ell A$
+faces. Successive character orthogonality leaves $q_\lambda^{\ell A}$ with
+dimension exponent equal to the Euler characteristic, zero. Thus
+$Z_s^{02}=z_\beta^V S_{\ell A}^{N/\ell}$, proving \eqref{eq:sheet}. The $s_2$
+component shears the two cycles of this torus and changes neither its area nor
+its character integral.
+
+For the star model there is also an exact reduction. At each base vertex
+$v=(t,x_1,x_3)$ let $P_v$ be the $x_2$ holonomy. Integrate the mutually disjoint
+$0$-, $1$- and $3$-direction rings, conditional on all $2$-links. Then
+\begin{equation}\label{eq:spin}
+ Z_s^\star/z_\beta^{3V}
+ =\int\prod_{e\in\Gamma_s}K_n(P_{e^-},P_{e^+})\prod_v\dd P_v,
+\end{equation}
+where $\Gamma_s$ is the three-dimensional base graph with the temporal seam
+translated by $(s_1,s_3)$. Products of the disjoint Haar $2$-link fibers are
+independent Haar variables. A shift $s_2$ changes a holonomy's starting point,
+which conjugates it and leaves each character unchanged. This proves its exact
+absence from \eqref{eq:spin}.
+
+The transfer identity proved below gives
+$\Prob(P=0)=n^{-3}\sum_sR_s$. From \eqref{eq:sheet},
+$R_s^{02}\ge S_A^{-N}$ by retaining its trivial-label term. Hence
+\[
+ \Prob_{02}(P\ne0)\le1-S_A^{-N}\le N(S_A-1)
+ \le C N(1+\beta)^{m/2}e^{-c(A-2)/(1+\beta)}.
+\]
+Since $R_s^\star\ge e^{-\delta_n}R_s^{02}$,
+$\Prob_\star(P\ne0)\le\Prob_{02}(P\ne0)+1-e^{-\delta_n}$.
+Use $1-e^{-\delta_n}\le\delta_n$.
+\end{proof}
+
+At fixed positive physical sides $L=na$ and $T=n_ta$, with
+$\beta=O(\log(1/a))$, the right side of \eqref{eq:star-momentum} tends to zero
+faster than any power of $a$. Uniformity holds on compact ranges of positive
+$L,T$. The exact factors $N$ and $M$ show why this is not an unrestricted
+uniform estimate for every possible simultaneous volume or time limit.
+In fact, independence of $s_2$ implies that $P_2=0$ exactly in this thermal law.
+These properties reveal the degeneracy of the restricted model.
+
+Activating $01$, $03$, or $13$ introduces plaquettes coupling formerly separate
+rings. For example, a $01$ face contains $1$-links from different time rings.
+The factorization behind \eqref{eq:star-squeeze} then fails. The theorem provides
+no estimate for continuation to the six-orientation isotropic endpoint.
+
+\section{Spatial shifts and a decisive massive-field control}
+
+\subsection{The correct projected trace}
+
+Let $T_\Lambda$ be the positive Wilson transfer operator on the gauge-invariant
+spatial Hilbert space. Spatial translations $U_s$ commute with it. Integrating
+temporal links implements the gauge projection at the closing seam. Closing
+the spatial links after a translation instead of identically therefore gives
+\begin{equation}\label{eq:shift}
+ Z_s=\Tr(T_\Lambda^{n_t}U_s),\qquad
+ R_s=\frac{\Tr(T_\Lambda^{n_t}U_s)}{\Tr(T_\Lambda^{n_t})},\qquad
+ \pi(k)=\frac1{n^3}\sum_s e^{-2\pi i k\cdot s/n}R_s.
+\end{equation}
+The last expression is $\Tr(T_\Lambda^{n_t}\Pi_k)/\Tr(T_\Lambda^{n_t})$ by finite
+Fourier projection, so it is nonnegative and sums to one. This is a distribution
+of total physical momentum, including every energy degeneracy. Translation-
+invariant anisotropic Wilson weights preserve the argument. A zero temporal
+plaquette coefficient gives the constant convolution kernel, which is a
+positive projection, so the restricted model is also allowed.
+
+For these geometric sewings the original path integral has positive weights,
+so $R_s>0$. The trace inequality $|\Tr(AU)|\le\Tr A$ for positive trace-class
+$A$ gives $R_s\le1$. A nonzero Fourier projector is not itself a positive
+classical boundary weight. Equation \eqref{eq:shift} is the established
+Giusti--Meyer relation \cite[Eqs.~(1)--(6)]{GM}, not a new gap criterion.
+
+\subsection{A massive theory does not have fixed-box momentum collapse}
+
+For a free real scalar of mass $m_0>0$ on a spatial torus of side $L$, remove the
+vacuum energy. The one-particle energies and Fock partition function are
+\begin{equation}\label{eq:free-Z}
+ E_k=\sqrt{m_0^2+|2\pi k/L|^2},\qquad
+ Z_{T,L}=\prod_{k\in\mathbb Z^3}(1-e^{-TE_k})^{-1}.
+\end{equation}
+For every $T,L>0$ this product is finite, since the one-particle Boltzmann sum
+converges. A single state immediately gives
+\begin{equation}\label{eq:fixed-box}
+ \Prob_{T,L}(P=(2\pi/L,0,0))
+ \ge\frac{e^{-T\sqrt{m_0^2+(2\pi/L)^2}}}{Z_{T,L}}>0.
+\end{equation}
+This theory has gap $m_0$. Thus zero-momentum collapse at fixed physical $T,L$
+under removal of a regulator is not a necessary mass-gap property. In
+particular, \eqref{eq:star-momentum} cannot identify a nontrivial relativistic
+mass scale.
+
+\begin{proposition}[Failure of an unrestricted boosted Chernoff diagnostic]
+\label{prop:boost}
+In the same free theory set $T=L$ and let $P_1,P'_1$ be independent draws of the
+first component of total thermal momentum. For fixed $q>0$,
+\begin{align}
+ -\lim_{L\to\infty}\frac1L\log\Prob(|P_1-P'_1|\ge q)
+ &=\sqrt{m_0^2+q^2},\label{eq:true-tail}\\
+ \lim_{L\to\infty}\sup_{v\ge0}
+ \left\{vq-\frac1L\log\E e^{vL(P_1-P'_1)}\right\}
+ &=q.\label{eq:chernoff}
+\end{align}
+The convention in the supremum is that an infinite moment gives value
+$-\infty$. Thus the unrestricted moment diagnostic loses a strictly positive
+mass surcharge even in an explicitly gapped theory.
+\end{proposition}
+\begin{proof}
+First, $Z_{\epsilon L,L}\to1$ for every fixed $\epsilon>0$. Indeed,
+$E_k\ge(m_0+|2\pi k/L|)/\sqrt2$ bounds its one-particle Boltzmann sum by
+$C_\epsilon e^{-\epsilon Lm_0/\sqrt2}$. Expanding
+$-\log(1-x)$ then gives the assertion for the full Fock product.
+
+Any pair of Fock configurations in the event of \eqref{eq:true-tail} has total
+energy at least $E_q=\sqrt{m_0^2+q^2}$. To see this, combine all particles from
+the two configurations and reverse the momenta of particles from the second.
+For $N\ge1$ particles, the triangle inequality in $\mathbb R^4$ gives
+$\sum_i\sqrt{m_0^2+|p_i|^2}\ge\sqrt{N^2m_0^2+|\sum_i p_i|^2}\ge E_q$.
+For $0<\epsilon<1$ the event probability is therefore at most
+\[
+ e^{-(1-\epsilon)LE_q}
+ Z_{\epsilon L,L}^2/Z_{L,L}^2.
+\]
+A one-particle state with momentum
+$(2\pi\lceil qL/(2\pi)\rceil/L,0,0)$ in the first copy and the vacuum in the
+second gives the matching exponential lower bound. Let $\epsilon\downarrow0$.
+
+Write $G_L(v)=\E e^{vL(P_1-P'_1)}$. For fixed $0\le v<1$,
+$E(p)-vp_1\ge(1-v)E(p)$, so both boosted partition functions tend to one by
+the same estimate. Hence $L^{-1}\log G_L(v)\to0$. At $v=1$ the one-particle
+terms with $p_1\to+\infty$ do not tend to zero because $E(p)-p_1\to0$;
+for $v>1$ they grow. The boosted traces therefore diverge for $v\ge1$.
+For all $v<1$, symmetry of the difference law gives $G_L(v)\ge1$, so the
+supremum is at most $q$. Keeping $v<1$ fixed, taking $L\to\infty$, and then
+$v\uparrow1$ gives the lower bound $q$.
+\end{proof}
+
+This proves an independent obstruction with all limits explicit. The archive's
+more general SYM11 obstruction additionally transfers local spectral windows
+through the Wilson construction. That transfer is not assumed in Proposition
+\ref{prop:boost}.
+
+\subsection{What a physical exponential rate would measure}
+
+For a nonzero positive measure $\nu$ on $[0,\infty)$, suppose
+$C(t)=\int e^{-tE}\nu(\dd E)$ is finite at some positive time. For each fixed
+$h>0$, the ratio $C(t+h)/C(t)$ tends to $e^{-h b}$, where $b$ is the bottom
+of its support. This follows by exponential concentration of the normalized
+measure $e^{-tE}\nu(\dd E)/C(t)$ at its support edge. It is a spectral identity,
+not a dynamical estimate.
+
+An explicit neutral shear control in the infinite-volume vacuum of the massive
+free theory is
+$q=:(\partial_1\phi)^2-(\partial_2\phi)^2:$. At zero spatial separation,
+Wick's theorem and rotational symmetry give
+\begin{equation}\label{eq:free-shear}
+ C_q(t)=4\left[\int\frac{\dd^3p}{(2\pi)^3}
+ \frac{p_1^2}{2\sqrt{m_0^2+|p|^2}}e^{-t\sqrt{m_0^2+|p|^2}}\right]^2
+ \sim\frac{m_0^3}{8\pi^3}t^{-5}e^{-2m_0t}.
+\end{equation}
+The last step is Gaussian scaling $p=\sqrt{m_0/t}\,y$, with exponentially
+small tails. Thus $C_q(t+h)/C_q(t)\to e^{-2m_0h}$. The fixed physical increment
+$h$ and the positive exponent are essential. Polynomial decay or a scale-
+doubling estimate does not supply this conclusion.
+
+\section{Corrections that prevent false infrared inferences}
+
+\subsection{Centering the singlet channel and the surviving covariance}
+
+The uncentered tensor $\pi\otimes\bar\pi$ contains an invariant vector. Its
+eigenvalue one is not, by itself, a nondecaying connected correlation.
+For the aligned $SU(2)$ conditional law above, put
+$t=6\beta$, $a_t=I_2(t)/I_1(t)$ and $b_t=I_3(t)/I_1(t)$.
+The spin-zero and spin-one projectors $P_0,P_1$ give exactly
+\begin{equation}\label{eq:centering}
+ \E[U\otimes\bar U]=P_0+b_tP_1,\qquad
+ \E[U\otimes\bar U]-\E U\otimes\overline{\E U}
+ =(1-a_t^2)P_0+(b_t-a_t^2)P_1.
+\end{equation}
+Character integration proves the first identity; $\E U=a_tI$ proves the
+second. The same Laplace expansion gives
+$t(1-a_t^2)\to3$ and $t(b_t-a_t^2)\to-1$.
+The latter sign is permitted because this tensor reshuffling is not the usual
+positive matrix of entrywise covariances.
+
+There is a precise obstruction that remains after this correction. Let a path
+holonomy $H$ satisfy $\norm{p_{H\mid\mathcal R}-1}_\infty\le\varepsilon$.
+For $\mathcal R$-measurable matrices $A,B$ of operator norm at most one, Schur's
+lemma gives
+\begin{equation}\label{eq:survivor}
+ \E\Tr[A\pi(H)B\pi(H)^*]
+ =\frac1{d_\pi}\E[\Tr A\,\Tr B]+\mathcal E,
+ \qquad |\mathcal E|\le d_\pi\varepsilon.
+\end{equation}
+Indeed Haar conjugation sends $B$ to $(\Tr B/d_\pi)I$, and the integrand has
+modulus at most $d_\pi$. After subtracting
+$\E\Tr A\,\E\Tr B/d_\pi$, the right side contains
+$\Cov(\Tr A,\Tr B)/d_\pi$, where
+$\Cov(X,Y)=\E[XY]-\E X\,\E Y$ is the bilinear covariance.
+Theorem~\ref{thm:main} supplies no bound for this
+retained scalar covariance. All expectations in \eqref{eq:survivor} use the
+same normalized Wilson measure. This is a missing estimate, not an example
+of a massless Yang--Mills theory.
+
+\subsection{A winding-entropy witness before vacuum division}
+
+We record the exact scope of a later archive calculation. In the fundamental
+$SU(2)$ character expansion write $q=I_2(\beta)/I_1(\beta)$. On the screw torus
+$s=(1,0,0)$ an $02$ annulus with $A=nn_t$ faces closes through a strip of $n$
+$12$ faces into an embedded orientable torus. Give its faces the fundamental
+label and every other face the trivial label.
+
+For an unbranched orientable closed surface with $F$ faces, link orthogonality
+gives its weight $d^{F-E+V_{\rm surf}}q^F=d^{\chi}q^F$. A face contributes
+$dq$, a shared edge contributes $1/d$, and each closed vertex index loop
+contributes $d$. Here $\chi=0$, so the weight is $q^{A+n}$.
+
+Assume $n,n_t\ge6$. Choose faces at time coordinates $1,4,\ldots\le n_t-2$
+and $x_2$ coordinates $0,3,\ldots$ spaced cyclically by at least three.
+There are $K=\lfloor n_t/3\rfloor\lfloor n/3\rfloor$ such faces. Each may
+independently be replaced by the other five faces of its $023$ cube protruding
+in the positive $x_3$ direction. The cubes are disjoint, and the change in
+$(V_{\rm surf},E,F)$ is $(4,8,4)$. Connectivity, orientability, and genus are
+unchanged. The exact sum of this selected positive character family is
+\begin{equation}\label{eq:bulge}
+ \mathcal A=q^{A+n}(1+q^4)^K.
+\end{equation}
+As $n,n_t,\beta\to\infty$, $q\to1$, $K/A\to1/9$ and $n/A\to0$, whence
+$A^{-1}\log\mathcal A\to(\log2)/9>0$. The undecorated term alone has
+$A^{-1}\log q^{A+n}\sim-3/(2\beta)$.
+
+This disproves the inference that suppression of one winding surface bounds
+the \emph{raw} sum of its decorations. It does not disprove a normalized
+winding estimate. If $\Xi_0=Z_0/z_\beta^{6V}$ is the full untwisted partition
+function, the family's normalized contribution is $\mathcal A/\Xi_0$.
+Neither that denominator nor the remaining signed contractions is estimated
+by \eqref{eq:bulge}. Volume-scale vacuum terms can absorb area-scale growth.
+
+At fixed finite lattice and coupling the character-label expansion is
+absolutely convergent, so \eqref{eq:bulge} is an actual subseries. For example,
+positivity of character coefficients gives
+$\sum_\lambda d_\lambda^2q_\lambda=k_\beta(1)<\infty$, which dominates the
+finite product expansion. This does not justify arbitrary reordering of the
+different signed-map expansion in Cao--Park--Sheffield
+\cite[Theorem~6.29]{CPS}. That theorem states absolute convergence after
+summing maps with fixed plaquette occupation before taking absolute values.
+The distinction is necessary when seeking bounds uniform in cutoff and volume.
+
+\section{Continuum status and comparison with primary results}
+
+\subsection{What has and has not been established}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.22\textwidth}p{.34\textwidth}p{.36\textwidth}@{}}
+\hline
+Question & Checked conclusion & Remaining restriction\\
+\hline
+Full Wilson path theorem & Theorem~\ref{thm:main}, with all six orientations and
+every compact connected $G$ & Bare path variables; no neutral spectral estimate\\[0.35em]
+Volume uniformity & Constants independent of exterior and volume & Growing
+collections cost the explicit factor $M$; prescribed scaling is required\\[0.35em]
+Mesh passage & Corollary~\ref{cor:mesh} for specified bare paths and polynomial
+source budgets & No general renormalized-field or continuum-construction theorem\\[0.35em]
+Anisotropic twist ratio & Theorem~\ref{thm:star}, with the same vacuum division &
+Only $02,12,23$ active; no continuation to the isotropic endpoint\\[0.35em]
+Physical positive gap & None proved here or recovered from the inspected chain &
+A strictly positive cutoff-independent infrared exponent is missing\\
+\hline
+\end{tabular}
+\end{center}
+
+The archive uses an external October 2026 construction attributed to OpenAI.
+The current Yang--Mills Working Group repository dates its receipt to 27 October
+and retains 28 October in the archive name. Its assessment dated 10 November
+states its view that the submission constructs a Wightman scaling-limit theory;
+it expressly does not establish uniqueness of the infinite-volume limit or a
+mass gap \cite{YMreview}. The present audit inspected that stated scope and
+selected source interfaces. It did not rerun Lean or Comparator and does not
+independently certify the entire construction. None of our finite-lattice proofs
+depends on accepting it.
+
+If that existence construction and its canonical stress-field dictionary are
+used, the archive's remaining physical task is still an estimate of the form
+\begin{equation}\label{eq:missing}
+ C_q(t+h)\le(1-\epsilon)C_q(t)
+\end{equation}
+for a fixed physical $h>0$ and $\epsilon>0$, at arbitrarily late physical times
+in the selected neutral phase, after the prescribed fixed-volume mesh limit
+and volume refinement. The archive's claimed Ward-based passage from this
+shear edge to the entire neutral spectrum is a separate source-dependent
+argument; it is not needed or newly certified in this paper.
+
+The spatial-shift chain TC/SYM/IR supplies exact finite traces, sufficient
+spectral tests, and inverse-volume mode estimates with imported canonical-source
+bounds. It supplies no positive isotropic rate for its normalized momentum
+tail. Its weak-magnetic extension WM1 has the restricted regime
+$0\le u\le c/\beta^2$; it does not reach the physical endpoint $u=1$.
+We therefore do not promote those conditional tests to independent mass-gap
+theorems or reproduce them as the main contribution.
+
+An estimate like \eqref{eq:perimeter}, with decay on $k/(1+\beta)$ fine steps,
+cannot be transferred to the full neutral Hamiltonian. At fixed physical path
+length and logarithmic tuning that is ultraviolet suppression on a scale
+$a(1+\beta)\to0$. A nonzero continuum physical vector with a finite positive-time
+correlator would be incompatible with such a diverging neutral gap. Its
+calibration, vacuum centering, and positive-collar norms have to be controlled
+separately. Equation \eqref{eq:survivor} identifies one exact place where that
+unproved information survives.
+
+\subsection{Closest primary comparisons}
+
+Simon--Yaffe \cite[Eqs.~(12)--(14)]{SY} prove a perimeter upper bound via a
+charged transfer ratio. Their proof includes an assumption concerning the order
+of infinite-volume limits. Chatterjee's fixed-$\beta$ conditional-link argument
+\cite[Lemmas~12.1--12.3]{Ch} is the closest precursor to our proof.
+The stated application of those lemmas retains a representation acting
+nontrivially on the center; that restriction is not needed in Theorem~\ref{thm:main}.
+His area-law theorem has the stronger boundary-uniform local-correlation
+premise of Definition~2.3 and Theorem~2.4. Our Fisher bound does not establish
+that premise. The explicit $1/\beta$ contraction scale, simultaneous control of
+all irreducibles of a connected group, and joint conditional density bound are
+the specific quantitative statements retained here.
+
+For comparison of regimes, Cao--Nissim--Sheffield
+\cite[Definition~1.4 and Theorem~1.6]{CNS} obtain volume-uniform area laws in a
+small-$\beta$ 't~Hooft regime for their stated groups. Their action coefficient
+is $N\beta\operatorname{ReTr}$, whereas ours is the coefficient of normalized
+trace. Thus the corresponding normalized-trace coefficient is $N^2\beta$.
+At fixed rank, a logarithmically diverging normalized-trace coefficient leaves
+that small-parameter regime. Those theorems cannot be used as the missing
+weak-coupling continuum estimate.
+
+The effective Polyakov kernel in \eqref{eq:spin} is already present in
+\cite{BCV}; its rederivation serves the explicit screw-boundary and normalization
+check. Giusti--Meyer \cite{GM} already identify shifted boundary conditions with
+thermal momentum. Cao--Park--Sheffield \cite{CPS} provide the finite signed
+surface representation. None of those identities alone supplies
+\eqref{eq:missing}. These comparisons support a restricted methodological
+contribution, with no claim of a new continuum construction, a completed gap
+proof, or established publication priority.
+
+\appendix
+\section*{AI-use disclosure}
+
+This manuscript was prepared with OpenAI ChatGPT. AI assistance included archive
+retrieval, proof reconstruction, primary-source comparison, mathematical drafting,
+and document preparation. Three separately assigned AI workers read the project
+rules before auditing distinct spectral, Wilson-loop, and adversarial-checking
+lanes. The conditional mixing proof received separate analytic checks. These
+are AI-assisted checks, not human peer review or formal verification. The
+byline contains only the two contact addresses specified by the requester.
+No human endorsement, established novelty, Clay-prize eligibility, or completed
+Yang--Mills mass-gap proof is asserted. Nothing was externally posted or submitted.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{JW}
+A.~Jaffe and E.~Witten,
+\emph{Quantum Yang--Mills theory}, Clay Mathematics Institute problem description.
+\url{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}.
+
+\bibitem{SY}
+B.~Simon and L.~G.~Yaffe,
+Rigorous perimeter law upper bound on Wilson loops,
+\emph{Phys. Lett. B} \textbf{115} (1982), 145--147.
+\href{https://doi.org/10.1016/0370-2693(82)90815-2}{doi:10.1016/0370-2693(82)90815-2}.
+Primary full text\par
+\url{https://math.caltech.edu/SimonPapers/153.pdf}.
+
+\bibitem{Ch}
+S.~Chatterjee,
+A probabilistic mechanism for quark confinement,
+\emph{Commun. Math. Phys.} (2021),
+\href{https://doi.org/10.1007/s00220-021-04086-y}{doi:10.1007/s00220-021-04086-y}.
+Version inspected\par
+\url{https://arxiv.org/abs/2006.16229v5}.
+
+\bibitem{GM}
+L.~Giusti and H.~B.~Meyer,
+Thermal momentum distribution from path integrals with shifted boundary conditions,
+\emph{Phys. Rev. Lett.} \textbf{106} (2011), 131601.
+\href{https://doi.org/10.1103/PhysRevLett.106.131601}{doi:10.1103/PhysRevLett.106.131601}.
+\url{https://arxiv.org/abs/1011.2727v2}.
+
+\bibitem{BCV}
+O.~Borisenko, V.~Chelnokov and S.~Voloshyn,
+Dual formulations of Polyakov loop lattice models,
+\emph{Phys. Rev. D} \textbf{102} (2020), 014502.
+\href{https://doi.org/10.1103/PhysRevD.102.014502}{doi:10.1103/PhysRevD.102.014502}.
+\url{https://arxiv.org/abs/2005.11073}.
+
+\bibitem{CPS}
+S.~Cao, M.~Park and S.~Sheffield,
+Random surfaces and lattice Yang--Mills,
+\emph{Commun. Amer. Math. Soc.} \textbf{5} (2025), 774--896.
+\href{https://doi.org/10.1090/cams/59}{doi:10.1090/cams/59}.
+Published full text\par
+\url{https://inspirehep.net/files/39c08fe8eb2423adca2b50020669e656}.
+
+\bibitem{CNS}
+S.~Cao, R.~Nissim and S.~Sheffield,
+\emph{Dynamical approach to area law for lattice Yang--Mills},
+arXiv:2509.04688v2 (2025).
+\url{https://arxiv.org/abs/2509.04688v2}.
+
+\bibitem{YMreview}
+Yang--Mills Working Group,
+\emph{Pure Yang--Mills results and verification},
+October-submission assessment dated 10 November 2026, with scope documentation
+inspected 2 December 2026. Original submission attributed there to OpenAI.
+\url{https://github.com/yang-mills-group/YM};
+\url{https://github.com/yang-mills-group/YM/blob/main/docs/assessment-1.pdf}.
+The assessment is external evidence, not a theorem independently verified in
+this manuscript.
+\end{thebibliography}
+\end{document}
