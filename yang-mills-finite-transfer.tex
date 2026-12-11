@@ -1,0 +1,423 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Finite Wilson transfer operators: certified spectra and a Fourier-coefficient cone obstruction},pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in}}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Id}{\mathbb I}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\title{Finite Wilson transfer operators:\\certified spectra and a Fourier-coefficient cone obstruction}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We recover four complementary finite-cutoff calculations from an earlier Wilson lattice-gauge research record. For an isolated $\SU(2)$ spatial plaquette we certify the first excited-to-vacuum transfer eigenvalue ratio at four couplings, controlling the entire infinite character tail by an explicit operator inequality. For the two-face graph we give the exact shared-edge transfer in the complete multiplicity-free basis and a rational basis check. On one spatial cube a specified cone of positive semidefinite Fourier coefficient matrices fails to be invariant under the \emph{complete} homogeneous electric transfer; a negative cross matrix element persists at strictly positive magnetic coupling. This is compatible with a positive physical transfer operator. Finally, exact rational normalizer comparisons for the defining $\SO(3)$ action disprove the transfer of the fundamental $\SU(2)$ sharp constant on the basis of dimension alone. We separate exact algebra and interval certificates from floating-point endpoint selection and explain the limits of these finite tests. They neither prove nor disprove a four-dimensional continuum mass gap.
+\end{abstract}
+
+\section{Setting and relation to the earlier papers}
+The finite examples concern gauge-invariant Hilbert spaces on isolated graphs, not a sequence of three-dimensional spatial tori. The earlier conditional-mixing paper \cite{mixing} treats thin-path holonomies, conditional prediction, restricted spatial shifts and the remaining physical covariance; its Wilson-source companion \cite{source} treats six-staple sources, gauge-aligned defects, and positive-character truncation. Those estimates are not repeated here. The repository already contains \texttt{finite\_transfer\_checks.py} \cite{code}. The purpose of the present paper is to supply the mathematical interpretation, proofs, corrected scope and reproducible data behind that code, not to duplicate its source.
+
+Use normalized Haar measure throughout. On a finite oriented spatial graph with $E$ edges and $V$ vertices the physical space is the invariant subspace of $L^2(G^E)$ under $G^V$ vertex gauge transformations. In the examples the graph is connected and the faces and their magnetic action are specified explicitly. For $\SU(2)$ in the defining representation write $x(g)=\Tr(g)/2$, $v(g)=1-x(g)\in[0,2]$. The time-like normalized convolution at coupling $b>0$ is
+\begin{equation}\label{eq:kernel}
+  w_b(g)=\frac{e^{-bv(g)}}{z_b},\qquad
+  z_b=\int_G e^{-bv(g)}\dd g=\frac{2e^{-b}I_1(b)}{b}.
+\end{equation}
+Let $K$ be the product of the one-link convolutions at $b=\beta_t$ restricted to the physical space. The magnetic action $V_s=\sum_f v(U_f)$ uses each indicated spatial face once. For $\beta_s\ge0$ set
+\begin{equation}\label{eq:transfer}
+ M=e^{-\beta_s V_s/2},\qquad T=MKM,\qquad \widehat T=K^{1/2}M^2 K^{1/2}.
+\end{equation}
+These are unnormalized one-time-step transfers with the common link-kernel normalization of \eqref{eq:kernel}. Integrating temporal gauge variables gives the gauge projection; on the invariant space it acts as the identity. This is the usual positive Wilson transfer construction \cite{Wilson,Luscher}. The functions $I_n$ are modified Bessel functions; on each matrix coefficient of the irrep with integer label $n=2j$ (dimension $n+1$) convolution has multiplier
+\begin{equation}\label{eq:kn}
+  k_n(b)=\frac{I_{n+1}(b)}{I_1(b)},\qquad k_0=1,\qquad 0<k_n<1\ (n>0).
+\end{equation}
+Indeed Haar on the class angle $\theta$ is $(2/\pi)\sin^2\theta\dd\theta$, $x=\cos\theta$, $\chi_n=\sin((n+1)\theta)/\sin\theta$. Integrating against $e^{b\cos\theta}$ and using $I_n-I_{n+2}=2(n+1)I_{n+1}/b$ yields the character coefficient $2(n+1)I_{n+1}(b)/b$. Dividing it by $n+1$ and the normalizer gives \eqref{eq:kn}. Positivity follows from the positive Bessel series; strict contraction for nontrivial irreps follows since a strictly positive Haar density cannot average a nonconstant unitary orbit to a unit vector. The bound on $k_n$ from the series below implies trace class for $K$ on any fixed finite graph (the one-edge multiplicity is $(n+1)^2$). Thus the two positive operators in \eqref{eq:transfer} are compact and trace class. For finite couplings $K$ is injective and $M$ has a bounded inverse.
+
+The two transfers have identical nonzero eigenvalues with multiplicity, since for $S=MK^{1/2}$ they are $SS^*$ and $S^*S$. The polar unitary identifies them on the whole physical space because $S,S^*$ have dense range. This changes the representation of observables as well: a spectral estimate in the $\widehat T$ frame does not justify using unchanged local-field matrix elements from the $T$ frame. In particular a Peter--Weyl cutoff here acts on physical Haar-space wavefunctions, not on bare functions in a ground-state-weighted measure before undoing the ground-state transform.
+
+We use $\lambda_0\ge\lambda_1\ge\cdots>0$ for the eigenvalues of either transfer and $a_t>0$ for the time step. Dividing by $\lambda_0$ gives the dimensionless normalized transfer; its energy gap is $-a_t^{-1}\log(\lambda_1/\lambda_0)$. No physical lattice spacing is taken to zero in the examples below.
+
+\section{An infinite-character certificate for one spatial plaquette}\label{sec:one}
+\subsection{Exact operator and tail}
+The graph is a single square with four links and four vertices; its single magnetic face is that square. Fixing a spanning tree reduces the only remaining holonomy $H$ to a class variable. Its measure before magnetic reweighting is Haar. The complete physical space is $L^2(\SU(2))^{\rm class}$ with orthonormal basis $\chi_n$, $n\ge0$. In this basis, $K=\Lambda=\operatorname{diag}(k_n(\beta_t)^4)$: each of the four edges carries the same label by gauge invariance. Set $D(H)=e^{-\beta_s v(H)/2}$. Then $T=D\Lambda D$ and $\widehat T=\Lambda^{1/2}D^2\Lambda^{1/2}$. For $\beta_s>0$ let
+\begin{equation}\label{eq:ar}
+ a_r(\beta_s)=\frac{2(r+1)e^{-\beta_s}I_{r+1}(\beta_s)}{\beta_s}.
+\end{equation}
+The product rule $\chi_n\chi_m=\sum_{r=|n-m|,\,\mathrm{step}\,2}^{n+m}\chi_r$ and \eqref{eq:kernel} yield
+\begin{equation}\label{eq:mat}
+ \widehat T_{nm}=k_n(\beta_t)^2 k_m(\beta_t)^2
+       \sum_{r=|n-m|,\,\mathrm{step}\,2}^{n+m} a_r(\beta_s).
+\end{equation}
+For $\beta_s=0$ use $a_0=1,a_{r>0}=0$. In particular $\widehat T\le\Lambda$ in the positive operator order. The finite compression will not replace the infinite-dimensional problem.
+
+\begin{lemma}[Tail-to-ratio comparison]\label{lem:tail}
+Let $A\ge0$ be compact, with top two eigenvalues $\lambda_0>0,\lambda_1$, and $P$ an orthogonal finite-rank projection. Let $\mu_0,\mu_1$ be the top two eigenvalues of $PAP$ on its range, $\mu_0>0$. Suppose $\norm{(I-P)A(I-P)}\le d$ and $\lambda_0\ge \ell>0$. Put $\epsilon=d/\ell<1$ and $r_P=\mu_1/\mu_0$. Then
+\begin{equation}\label{eq:ratio}
+  (1-\epsilon)r_P\le \lambda_1/\lambda_0\le r_P+\epsilon.
+\end{equation}
+\end{lemma}
+\begin{proof}
+$B=A^{1/2}PA^{1/2}$ has the same nonzero eigenvalues as $PAP$. Since $0\le A-B=A^{1/2}(I-P)A^{1/2}$ has norm $\norm{(I-P)A(I-P)}\le d$, min--max gives $0\le\lambda_i-\mu_i\le d\le\epsilon\lambda_0$ for $i=0,1$ (zeros are padded if necessary). In particular $(1-\epsilon)\lambda_0\le\mu_0\le\lambda_0$. Dividing these inequalities gives both bounds in \eqref{eq:ratio}.
+\end{proof}
+Let $P_J$ project onto labels $0,\dots,J$. From the positive series
+\begin{equation}\label{eq:Bess}
+ I_m(b)=\sum_{l=0}^\infty \frac{(b/2)^{m+2l}}{l!(m+l)!}
+\end{equation}
+one obtains $I_{m+1}(b)\le b I_m(b)/(2(m+1))$ by comparing corresponding terms. Thus for integer $J\ge\max(1,\beta_t/2)$,
+\begin{equation}\label{eq:d}
+ \norm{(I-P_J)\widehat T(I-P_J)}\le k_{J+1}(\beta_t)^4,
+ \qquad \lambda_0\ge \widehat T_{00}=a_0(\beta_s)=z_{\beta_s}.
+\end{equation}
+Here $\lambda_0$ is also at least any certified lower bound on $\mu_0$. This supplies $\ell$ without knowing the full vacuum eigenvector. The tail bound in \eqref{eq:d} is on the complement compression, equivalently the squared norm of the discarded half-transfer. It does not discard off-diagonal blocks without an error estimate.
+
+\subsection{Rational enclosure procedure}
+For a positive rational coupling $b$ all terms in \eqref{eq:Bess} and the Taylor series of $e^b$ are rational. If the current sum is $s_l$, the next term is $t_{l+1}$, and the next-term ratio is $q_l<1$ with all following ratios no larger, then
+\begin{equation}\label{eq:remainder}
+ s_l\le \text{series}\le s_l+\frac{t_{l+1}}{1-q_l}.
+\end{equation}
+The ratios for $I_m(b)$ and $e^b$ are $b^2/[4(l+1)(m+l+1)]$ and $b/(l+1)$. Stop when the rational remainder is at most $10^{-65}s_l$. Interval arithmetic on positive factors gives exact enclosures of each entry in \eqref{eq:mat}. Choose an integer symmetric matrix $B$ representing their midpoint values on grid $10^{-30}$, with downward rounding. Verify entrywise that $\abs{\widehat T_{nm}-10^{-30}B_{nm}}\le10^{-29}$ for $n,m\le J$. Then the norm error of the finite compression is at most $e_J=(J+1)10^{-29}$ by the row-sum bound. None of the correctness steps uses a floating-point approximation to a Bessel function.
+
+For a trial endpoint $h/10^{12}$, the integer symmetric matrix $B-h10^{18}I$ has the inertia of the rational grid matrix shifted by that endpoint. Compute its positive inertia by fraction-free symmetric Bareiss elimination \cite{Bareiss}. At successive steps with nonzero pivots $p_{i-1},p_i$ (start $p_{-1}=1$), the update of the trailing block divides each numerator $p_i b_{jk}-b_{ji}b_{ik}$ by $p_{i-1}$. Require every division to be exact. By the determinant identity underlying elimination, the successive pivots are the leading principal determinants; the signs of $p_i/p_{i-1}$ count the positive pivots of the congruent $LDL^*$ factorization. If a pivot vanishes, change endpoints instead of assigning a sign. Counts $(1,0)$ at the two endpoints bracket the largest eigenvalue of the grid matrix; $(2,1)$ bracket the second. Enlarge the brackets by $e_J$ on each side (min--max/Weyl). A numerical symmetric eigenvalue routine only supplies initial trial endpoints. Incorrect starting estimates cannot cause an accepted false interval when these exact checks pass.
+
+For certified intervals $\mu_0\in[L_0,U_0]$, $\mu_1\in[L_1,U_1]$ with $L_i>0$, let $\ell=\max(L_0,z_{\beta_s}^{\rm lower})$ and $\epsilon$ be the rational upper bound on $k_{J+1}^4/\ell$. Equations \eqref{eq:ratio}--\eqref{eq:d} give
+\begin{equation}\label{eq:outward}
+ R_-=(1-\epsilon)L_1/U_0\le\lambda_1/\lambda_0\le U_1/L_0+\epsilon=R_+.
+\end{equation}
+Check $0<R_-\le R_+<1$. To certify a dimensionless gap bracket $[g_-,g_+]$, check $e^{g_-}R_+<1<e^{g_+}R_-$ by \eqref{eq:remainder}; no floating logarithm is trusted. Endpoints below are checked against the underlying rational $R_\pm$, not against a ratio that has already been rounded to ten decimal places.
+
+\begin{theorem}[Four finite spectral certificates]\label{thm:cert}
+For the entire isolated-square physical space, with $\beta_s=\beta_t=\beta$, the following enclosures hold. The $J$ column is only the degree of the compressed calculation; all discarded labels are included by \eqref{eq:d}--\eqref{eq:outward}.
+\begin{center}
+\small
+\begin{tabular}{rrlll}
+\toprule
+$\beta$ & $J$ & $\lambda_1/\lambda_0$ & $-\log(\lambda_1/\lambda_0)$ & $\epsilon\le$\\
+\midrule
+1 & 4 & $[0.0029480247,0.0029480249]$ & $[5.82661987,5.82661992]$ & $10^{-17}$\\
+4 & 8 & $[0.0391168690,0.0391168692]$ & $[3.24120144,3.24120150]$ & $10^{-16}$\\
+16 & 12 & $[0.0311883987,0.0311883996]$ & $[3.46770904,3.46770911]$ & $10^{-9}$\\
+64 & 32 & $[0.0298407827,0.0298407829]$ & $[3.51187924,3.51187930]$ & $10^{-14}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+Use \eqref{eq:mat}--\eqref{eq:outward}. To make the inertia step reproducible without relying on identical LAPACK rounding, the following integer endpoint pairs $h$ suffice on the $10^{-12}$ grid; each pair is recorded by the portable recheck described in Section~\ref{sec:repro}.
+\begin{center}
+\small
+\begin{tabular}{rll}
+\toprule
+$\beta$ & Largest eigenvalue endpoints & Next eigenvalue endpoints\\
+\midrule
+1 & $(416141190360,416141190369)$ & $(1226794541,1226794550)$\\
+4 & $(121230897389,121230897398)$ & $(4742173142,4742173151)$\\
+16 & $(80110485953,80110485962)$ & $(2498517781,2498517790)$\\
+64 & $(73179251436,73179251445)$ & $(2183726144,2183726153)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Integer elimination returns $(1,0)$ and $(2,1)$ for each row. The exact remainder, entry error, ratio, tail and exponential inequalities pass with the displayed bounds. This is a computer-assisted finite certificate, with the complete defining arithmetic and error bounds specified above and executable recheck supplied, rather than an empirical diagonalization.
+\end{proof}
+
+\paragraph{Independent arithmetic check not using inertia.}
+Apply four powers of the integer grid matrix $B$ to the constant-character coordinate vector to get an integer trial vector $v$. Its Rayleigh quotient $v^TBv/(10^{30}v^Tv)-e_J$ is a lower bound $\ell_{\rm tr}$ for $\lambda_0$. Also for $q=\beta_t/[2(J+3)]<1$, the Bessel term comparison gives
+\[
+ \sum_{n>J}k_n^4\le k_{J+1}^4/(1-q^4).
+\]
+Therefore $\Tr\widehat T\le 10^{-30}\Tr B+e_J+k_{J+1}^4/(1-q^4)$ with the last term evaluated from above. Since $\lambda_1\le\Tr\widehat T-\lambda_0$, the resulting upper bounds for the ratio, in the order of Theorem~\ref{thm:cert}, are $0.0029501179$, $0.0410838101$, $0.0322914777$, $0.0307784423$. Each is below one. This is a second exact arithmetic route, not another independent physical model.
+
+\paragraph{Sector and monotonicity checks.}
+The element $\widehat T_{01}=k_1^2 a_1>0$ at positive couplings certifies mixing of odd and even characters on the isolated square. Replacing the physical space by only even labels is not legitimate: $H\mapsto-H$ is not a symmetry of its magnetic weight. On a full spatial torus a flat central $\mathbb Z_2$ one-cochain preserves every plaquette. Gauge invariance of a spin network forces the odd-labelled links to form a closed mod-two chain; the global spatial center flux is its homology class, detected by intersections with dual cuts. The contractible fundamental plaquette is therefore in the neutral flux sector even though its representation has odd label. This is consistent with the flat-center symmetry discussion in \cite[Sec.~4.2]{center}; it is not a statement that fundamental line defects have no generalized-symmetry charge.
+
+The certified step gap decreases from $\beta=1$ to $4$ and then increases from $4$ to $16$ and $64$. Hence the positive compact transfer structure alone does not enforce a monotone normalized gap as both couplings increase. This does not settle monotonicity on a full spatial lattice. The finite gap does not give a physical mass in a scaling limit.
+
+\section{Two faces: exact positive transitions and their limits}\label{sec:theta}
+\subsection{The shared edge and complete invariant space}
+The two-square graph has two endpoints joined by three paths $A_0,A_1,A_2$ of lengths $1,3,3$, respectively, all oriented between the same endpoints. After tree gauge fixing the two face holonomies are $x=A_0^{-1}A_1$, $y=A_0^{-1}A_2$. The two independent chord variables have product Haar measure (tree changes of variables are Haar preserving), with the remaining simultaneous conjugation gauge action. The physical space is $L^2(\SU(2)^2)^{\mathrm{Ad}\,\SU(2)}$. For integer labels $a,b$ and $c\in\{|a-b|,|a-b|+2,\ldots,a+b\}$ write $d_l=l+1$ and $P_c^{ab}$ for the orthogonal projector in $V_a\otimes V_b$ onto $V_c$. An orthonormal basis is
+\begin{equation}\label{eq:phi}
+ \Phi_{abc}(x,y)=\sqrt{d_a d_b/d_c}\,
+ \Tr\big[P_c^{ab}(D_a(x)\otimes D_b(y))\big].
+\end{equation}
+Indeed Schur orthogonality reduces inner products to $\Tr(P_cP_{c'})/(d_ad_b)$, and the multiplicity-free Clebsch--Gordan decomposition exhausts the commutant for each pair $(a,b)$. Peter--Weyl then proves completeness, including the relative orientation of $x$ and $y$. Put $h_{abc}=\Phi_{abc}(1,1)=\sqrt{d_ad_bd_c}>0$. The bound $|\Phi_{abc}|\le h_{abc}$ follows from the trace norm of the projector.
+
+The three outer edges of each face contribute $k_a^3,k_b^3$ and the shared edge contributes $k_c$, so the exact electric multiplier is $\eta_{abc}=k_a^3k_b^3k_c$. This follows by applying the one-edge convolution on its assigned irrep, with the two outer representations fused to $c$ on the common path. In particular it is not $k_a^4 k_b^4$. With $X=\Tr x/2$, $Y=\Tr y/2$, the full magnetic potential is $2-X-Y$ and the polar transfer is the diagonal square root of $\eta$ on either side of multiplication by $e^{-\beta_s(2-X-Y)}$.
+
+\begin{proposition}[Positive two-face representation]\label{prop:two}
+Let $W_X,W_Y$ be multiplication matrices of $X,Y$ in \eqref{eq:phi}. Their entries are nonnegative. With $P_X(i,j)=W_X(i,j)h_j/h_i$ and similarly $P_Y$, they give commuting stochastic transition matrices reversible with weights $h_i^2$. In $\ell^2(h^2)$ the exact polar transfer equals
+\begin{equation}\label{eq:thetaT}
+ \operatorname{diag}(\sqrt\eta)\,
+ e^{\beta_s(P_X-I)} e^{\beta_s(P_Y-I)}\,
+ \operatorname{diag}(\sqrt\eta).
+\end{equation}
+It is a symmetric (in the weighted inner product) substochastic kernel. The variable $\beta_s$ here is a representation-label process parameter, not Euclidean time.
+\end{proposition}
+\begin{proof}
+Multiplication of \eqref{eq:phi} by a character of $x$ tensors the coefficient projector with an identity in the extra representation. Decompose the first two factors belonging to $x$ into irreps and compress to each resulting $(a',b)$ block. The compressed invariant coefficient is still positive, and by multiplicity freeness is a nonnegative scalar on every $c'$ summand. The same applies to $y$. This proves nonnegativity for $W_X,W_Y$ (each is one half of multiplication by the fundamental character); the related two-holonomy quasicharacter product rule is established in \cite[Sec.~4.2 and Appendix A]{JR}. We make no priority claim for it. Evaluating each finite column expansion at $(1,1)$ and using self-adjointness of the real multiplication matrices gives $W_X h=W_Yh=h$. Thus the transformed rows sum to one, detailed balance holds, and $u\mapsto hu$ is a unitary from the weighted sequence space to the orthonormal coefficient space. The two original multiplication operators commute and have norm at most one. The row sums of $e^{t(P-I)}=e^{-t}\sum_{l\ge0}t^l P^l/l!$ are one; multiplying by $\sqrt\eta\le1$ loses row mass. Transforming the exponential of $X+Y-2$ proves \eqref{eq:thetaT}.
+\end{proof}
+
+\subsection{Exact polynomial cross-check at a fixed degree}
+Let $R=\Tr(x^{-1}y)/2$. With independent Haar quaternions $x,y$, $X,Y$ are independent semicircle variables of density $2\sqrt{1-u^2}/\pi$, and
+\[
+ R=XY+\sqrt{1-X^2}\sqrt{1-Y^2}\,U,\qquad U\sim\mathrm{Unif}[-1,1]
+\]
+independent of $X,Y$. This follows because the two independent unit directions of the imaginary quaternion parts have uniform relative cosine. Equivalently the density of $(X,Y,R)$ is $2/\pi^2$ on $|X|,|Y|\le1$ and $1+2XYR-X^2-Y^2-R^2\ge0$. For any integer $p,e\ge0$ define $M_{p,e}=\E[X^p(1-X^2)^e]$. The beta integral yields $M_{p,e}=0$ for odd $p$, and
+\begin{equation}\label{eq:radial}
+ M_{2n,e}=\frac{(2n)!(2e+2)!}{2^{2n+2e+1}n!(e+1)!(n+e+1)!}.
+\end{equation}
+Hence the moment of a monomial is the rational number
+\begin{equation}\label{eq:moment}
+ \E[X^iY^jR^k]=\sum_{r=0}^{\lfloor k/2\rfloor}
+ \frac{\binom{k}{2r}}{2r+1} M_{i+k-2r,r} M_{j+k-2r,r}.
+\end{equation}
+
+For completeness the three electric Casimirs in this calculation use the unit $S^3$ Laplacian (eigenvalue $l(l+2)$ of the negative Laplacian on label $l$). If $u,v$ are the two affected trace variables and $w$ is their remaining trace variable, their action on $u^i v^j w^k$ is
+\begin{multline}\label{eq:casim}
+ C_{uv}(u^i v^j w^k)=(i+j)(i+j+2)u^iv^jw^k
+ -i(i-1)u^{i-2}v^jw^k\\
+ -j(j-1)u^iv^{j-2}w^k-2ij\,u^{i-1}v^{j-1}w^{k+1}.
+\end{multline}
+Terms with negative exponents and zero coefficient are omitted. To see this, for the affected Haar quaternion the variables $u,v$ are linear scalar products with fixed unit vectors having inner product $w$; $\Delta u=-3u$, $\nabla u\cdot\nabla v=w-uv$. Apply the chain rule, including $|\nabla u|^2=1-u^2$. For the shared path use common left multiplication, which leaves $R$ fixed and acts on $(X,Y)$ with the same formula. The labels associated to $X^iY^jR^k$ are $a=i+k,b=j+k,c=i+j$. They determine the monomial uniquely, and admissible triples with $a,b\le J$ are parametrized by $0\le k\le J$, $0\le i,j\le J-k$. Triangularity by total degree in \eqref{eq:casim}, symmetry and the multiplicity-free spectrum justify orthogonalizing these monomials; the finite checker also directly verifies the joint eigenvalue equations on every output polynomial. There are $(J+1)(J+2)(2J+3)/6$ such labels.
+
+At $J=3$ rational Gram--Schmidt with \eqref{eq:moment} produces all 30 states in this cutoff. Choose their signs so the values at identity are positive. The following checks are exact in rational arithmetic, not a sample of approximate eigenvectors:
+\begin{itemize}
+ \item all three Casimir equations hold identically as polynomial equalities for all 30 states, with eigenvalues $a(a+2),b(b+2),c(c+2)$;
+ \item each polynomial $p$ has $p(1,1,1)^2/\norm{p}_2^2=d_ad_bd_c$;
+ \item each of the retained $X,Y$ multiplication matrices has 68 strictly positive entries and no negative entries; the 20 complete rows for each multiplier have exact transformed mass one. Boundary rows are not renormalized. A row with the corresponding outer label $<J$ is complete by the fundamental tensor product rule.
+\end{itemize}
+This is an arithmetic cross-check of Proposition~\ref{prop:two}, not a proof by extrapolation from 30 states. The two-face transfer keeps the shared electric factor; earlier separate-angle or continuous-time heatbath models in the archive are not substituted for it.
+
+\subsection{A negative sign cycle for the full observable algebra}
+Nonnegative multiplication for $X,Y$ does not imply such a property for arbitrary loop words. Let $\Phi_0=1,\Phi_x=2X,\Phi_R=2R$ and $W_{xy}=\Tr(xy)/2=2XY-R$. The three functions $\Phi$ are normalized quasicharacters. Equations \eqref{eq:radial}--\eqref{eq:moment} give
+\begin{equation}\label{eq:cycle}
+ \langle\Phi_x,X\Phi_0\rangle=1/2,\quad
+ \langle\Phi_R,Y\Phi_x\rangle=1/4,\quad
+ \langle\Phi_0,W_{xy}\Phi_R\rangle=-1/4.
+\end{equation}
+For instance $\E[XYR]=\E[X^2Y^2]=1/16$ and $\E R^2=1/4$. Their product is $-1/32$, unchanged by rephasing the three basis vectors. Thus the three multiplication operators cannot simultaneously be made entrywise nonnegative by rephasing this basis. This does not contradict \eqref{eq:thetaT}: the bare magnetic potential uses $X+Y$, not $W_{xy}$.
+
+\section{One cube: failure of the coefficient cone for the full transfer}\label{sec:cube}
+\subsection{Physical coefficient space and the earlier single-factor test}
+Consider the eight vertices and twelve edges of the unit spatial cube and all six faces. Root a tree at $000$. Write $h_i$ for tree-based holonomies of oriented chords. Fix the fundamental representation on three specified chords and the trivial one on the other two. This Peter--Weyl block of the physical Hilbert space is the commutant of the diagonal $\SU(2)$ action on $(\mathbb C^2)^{\otimes3}$. In this section all spin generators use spin normalization $J_i^2=3/4$, not the unit-sphere Casimir of \eqref{eq:casim}. The representation decomposes as
+\[
+ V_{3/2}\oplus (V_{1/2}\otimes\mathbb C^2),
+\]
+where the subscripts in this display denote spins. Let $P_+$ project onto spin $3/2$, and $P_t,P_s$ onto the spin $1/2$ copies with intermediate spin $j_{12}=1,0$ respectively. Their ranks are $4,2,2$. For an invariant $8\times8$ coefficient matrix $A$, put
+\begin{equation}\label{eq:F}
+ F_A(h)=\Tr\big[A(D(h_1)\otimes D(h_2)\otimes D(h_3))\big].
+\end{equation}
+Haar orthogonality gives $\langle F_A,F_B\rangle=\Tr(A^*B)/8$. The map is injective and the commutant dimension is $1+2^2=5$. The cone in question is the condition that invariant Fourier coefficient matrices in the tree-holonomy Peter--Weyl description be positive semidefinite, in particular $A\ge0$ in this block. It is neither the cone of pointwise nonnegative configuration functions nor positivity of an operator on the physical Hilbert space.
+
+The earlier archive first tested one tree edge which acts by common left multiplication of $h_1,h_2$. Write
+\[
+ \alpha=k_1(\beta_t),\qquad q=k_2(\beta_t),\qquad r=k_3(\beta_t),\qquad
+ B_{12}=P_s+q(P_++P_t).
+\]
+The update is $A\mapsto AB_{12}$. On the spin $1/2$ multiplicity space with ordered basis $s,t$, take $A=\tfrac12\left(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\right)$, extended by identity on the spin carrier and zero on spin $3/2$. The output is $\tfrac12\left(\begin{smallmatrix}1&q\\1&q\end{smallmatrix}\right)$; even its Hermitian part has determinant $-(1-q)^2/16<0$ at $0<q<1$. This is not yet a counterexample to the product of all electric factors. The later November 4 calculation below resolves precisely that loophole.
+
+\subsection{The tree cuts and all twelve original links}
+Use the seven tree edges and oriented chords in Table~\ref{tab:tree}. The remaining two chords are $010\to110$ and $001\to101$ in the trivial representation. On each tree cut take the component away from the root. If $I$ indexes chord origins in that component and $J$ indexes chord targets, varying the original tree link and restoring the tree gauge sends the invariant coefficient to
+\begin{equation}\label{eq:cut}
+ A\longmapsto\int w_{\beta_t}(g)D_J(g^{-1}) A D_I(g)\dd g,
+\end{equation}
+where $D_I(g)$ acts on the indexed factors and identically on others. Indeed the compensating gauge transform is common multiplication on the entire separated tree component, affecting exactly those chord endpoints. The kernel is central and inverse-symmetric, so the result is independent of the choice of orientation for the integrated tree edge. The chord-edge integrations separately give $\alpha^3$ from the three fundamental chords, and $1$ from each of the two trivial chords.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lll@{\qquad}ll}
+\toprule
+Tree edge & $I$ & $J$ & Chord & Orientation\\
+\midrule
+$000-100$ & $\varnothing$ & $1,2$ & $h_1$ & $111\to101$\\
+$000-010$ & $1,2$ & $3$ & $h_2$ & $111\to110$\\
+$000-001$ & $3$ & $\varnothing$ & $h_3$ & $001\to011$\\
+$100-110$ & $\varnothing$ & $2$ & $h_4$ & $010\to110$ (trivial)\\
+$100-101$ & $\varnothing$ & $1$ & $h_5$ & $001\to101$ (trivial)\\
+$010-011$ & $1,2$ & $3$ & &\\
+$011-111$ & $1,2$ & $\varnothing$ & &\\
+\bottomrule
+\end{tabular}
+\caption{All twelve distinct cube edges. Sets $I,J$ omit the trivial spectator factors. Every original edge carries the same temporal coupling.}\label{tab:tree}
+\end{table}
+Three tree edges give $\alpha$ each, two give left or right multiplication by $B_{12}$, and two give the same mixed operator
+\[
+ \mathcal S(A)=\int w_{\beta_t}(g) D_3(g^{-1}) A D_{12}(g)\dd g.
+\]
+Since $B_{12}$ commutes with these left and right representation actions, it commutes with $\mathcal S$ in the requisite left and right multiplications. Thus the full electric operator on this block is
+\begin{equation}\label{eq:Kcube}
+ K_{\rm cube}(A)=\alpha^6 B_{12}\mathcal S^2(A) B_{12}.
+\end{equation}
+Every original electric factor is included, unlike in the single-factor example. The trivial spectator factors have not been assigned a different coupling.
+
+\subsection{The mixed Casimir and a complete block calculation}
+For spin-$1/2$ generators $J_i^a$, put $J_{12}=J_1+J_2$. The nonnegative mixed Casimir for \eqref{eq:cut} in this block is the operator on coefficients
+\begin{equation}\label{eq:C}
+ C(A)=\tfrac34 A+A J_{12}^2-2\sum_{a=1}^3 J_3^a A J_{12}^a.
+\end{equation}
+It is the sum of squares of the left-minus-right infinitesimal actions. Its spin channels are $1/2$ and $3/2$: left multiplication by spin $1/2$ and right by the $j_{12}=0,1$ representation tensor to these spins, with the dual action equivalent to the usual one. Averaging by a central kernel gives the corresponding multipliers $\alpha,r$. Simultaneous-conjugation invariance is preserved by central averaging and by $C$.
+
+Here are the explicit coefficients, including the multiplicity blocks. Set $P_{12}=P_++P_t$, $X_0=J_{12}\cdot J_3$ restricted to $P_{12}$. Its eigenvalues on $P_+,P_t$ are $1/2,-1$ by the total-spin Casimir identity, hence $P_+=\tfrac23(X_0+P_{12})$. For invariant $A$ in the triplet-to-triplet block, commuting with $J_{12}+J_3$ gives
+\[
+ C(A)=(5P_{12}/4-2X_0)A+2\sum_a J_3^a A J_3^a.
+\]
+Pauli matrix identities imply $\sum_a J_3^a P_{12}J_3^a=3P_{12}/4$ and $\sum_a J_3^a X_0J_3^a=-X_0/4$. Substitution gives
+\begin{align}\label{eq:Cblock}
+ C(P_+)&=\tfrac{13}{12}P_++\tfrac43P_t, &
+ C(P_t)&=\tfrac23P_++\tfrac{41}{12}P_t.
+\end{align}
+On the three other invariant coefficient directions (singlet-singlet and the two off-diagonal multiplicity blocks) $C=3/4$. Indeed if the right sector is $j_{12}=0$, the two terms involving $J_{12}$ vanish; for left $j_{12}=0$, right $j_{12}=1$, use $J_3 A=A(J_{12}+J_3)$ and $X_0=-1$ on the only coupled spin-$1/2$ right sector. This gives $3/4+2-2(2-1)=3/4$. The matrix in \eqref{eq:Cblock} has eigenvalues $3/4,15/4$, with Hilbert--Schmidt weights $4,2$ of the basis vectors. The two eigenvalues correspond to the two central-convolution multipliers, so
+\begin{equation}\label{eq:Ssq}
+ \mathcal S^2=\alpha^2\Id+\frac{r^2-\alpha^2}{3}(C-\tfrac34\Id),
+ \qquad
+ \mathcal S^2(P_+)=\frac{8\alpha^2+r^2}{9}P_+-\frac{4(\alpha^2-r^2)}9P_t.
+\end{equation}
+Here $\Id$ in the superoperator formula denotes the identity on the coefficient space. Equation \eqref{eq:Kcube} consequently has block spectrum
+\begin{equation}\label{eq:cubespec}
+ \alpha^8,\quad\alpha^8q,\quad\alpha^8q,\quad\alpha^8q^2,\quad\alpha^6q^2r^2.
+\end{equation}
+For example on the triplet-to-triplet block each outer multiplication by $B_{12}$ contributes $q$, while the off-diagonal blocks have only one such factor. All these eigenvalues are positive.
+
+\begin{theorem}[Complete electric obstruction]\label{thm:cube}
+For every finite $\beta_t>0$ on the specified cube, the complete homogeneous electric operator does not preserve the specified positive semidefinite Fourier-coefficient cone. In particular its physical cross matrix element is
+\begin{equation}\label{eq:neg}
+ \langle F_{P_t}, K_{\rm cube} F_{P_+}\rangle=-\eta,
+ \qquad\eta=\frac{\alpha^6q^2(\alpha^2-r^2)}9>0.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Equations \eqref{eq:Kcube} and \eqref{eq:Ssq} give
+\[
+ K_{\rm cube}(P_+)=\alpha^6 q^2\left(\frac{8\alpha^2+r^2}{9}P_+-\frac{4(\alpha^2-r^2)}9P_t\right).
+\]
+By the recurrence $I_2(b)-I_4(b)=6I_3(b)/b>0$ we have $\alpha>r$ for every finite $b=\beta_t>0$. The coefficient of $P_t$ is negative, while $P_+$ is positive. With $\Tr P_t=2$ and the inner product in \eqref{eq:F}, the indicated cross matrix element equals $-\eta$. This tests the actual coefficient of the selected Peter--Weyl block, not just a sign of an arbitrary matrix element. It violates cone invariance since the trace of the product of two positive semidefinite matrices is nonnegative.
+\end{proof}
+
+There is also a basis-phase invariant cross-operator sign cycle. In the normalized source directions $\Phi_+=\sqrt2 F_{P_+}$, $\Phi_t=2 F_{P_t}$, the multiplication operator by $F_I=\chi_1(h_1)\chi_1(h_2)\chi_1(h_3)$ has overlaps $1/\sqrt2,1/2$ from the constant source. The electric cross element between the normalized projector sources is $-2\sqrt2\eta$, giving cycle product $-\eta$. This rules out simultaneous nonnegative entries on those edges by rephasing this fixed source system. It does not exclude other dual representations or changes of basis beyond rephasing.
+
+\subsection{Strictly positive magnetic coupling: an exact witness}
+Use $K_{\rm cube}$ now for the \emph{full} physical electric operator on the cube, not merely its restriction to the five-dimensional block. For all six faces $0\le V_s\le12$ and $\norm{K_{\rm cube}}=1$. By adding and subtracting one half-weight at a time in $MKM$ and by direct comparison for the polar transfer,
+\begin{align}
+ \norm{T-K_{\rm cube}}&\le2(1-e^{-6\beta_s})\le12\beta_s,\\
+ \norm{\widehat T-K_{\rm cube}}&\le1-e^{-12\beta_s}\le12\beta_s.
+\end{align}
+The norms squared of $F_{P_+},F_{P_t}$ are $1/2,1/4$, so either cross matrix element is bounded above by $-\eta+12\beta_s$. These particular functions are real: the projectors are combinations of permutation operators, whose traces with the tensor product are products of ordinary real $\SU(2)$ traces of loop words. The kernels preserve real functions. At $0<\beta_s<\eta/24$ the cross elements of both transfers are strictly negative. In the original Fourier coefficient cone, a positive output would have a nonnegative pairing with $P_t$ in the chosen block, even if the magnetic action has mixed that block with other blocks. Thus the negative sign suffices without truncating the magnetic transfer to the block.
+
+\begin{proposition}[Homogeneous anisotropic witness]\label{prop:mag}
+With $\beta_t=4$ on all twelve links and $\beta_s=10^{-5}$ on all six faces,
+\begin{equation}\label{eq:explicitneg}
+ \langle F_{P_t},T F_{P_+}\rangle,
+ \ \langle F_{P_t},\widehat T F_{P_+}\rangle
+ \ \le -\frac{314604817}{10^{12}}<0.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $I_m(4)$, $m=1,2,3,4$, enclose the positive series by \eqref{eq:remainder}. Form lower bounds $\alpha_-=I_2^{\rm lower}/I_1^{\rm upper}$ and $q_-=I_3^{\rm lower}/I_1^{\rm upper}$, and upper bound $r_+=I_4^{\rm upper}/I_1^{\rm lower}$. Exact arithmetic gives $\alpha_->r_+$, $\eta_-:=\alpha_-^6q_-^2(\alpha_-^2-r_+^2)/9>0$, and $12\beta_s<\eta_-/2$. With remainder tolerance $10^{-60}$ in the posted code (the portable recheck uses $10^{-65}$), rational upward rounding of $-\eta_-+12\beta_s$ to grid $10^{-12}$ gives the right-hand side of \eqref{eq:explicitneg}. The proof uses only a norm bound on the entire magnetic perturbation and these rational series inequalities.
+\end{proof}
+
+The exact algebra is independently checkable using $8\times8$ permutation matrices and Pauli matrices with rational real and imaginary entries. The five matrices $I,(12),(13),(23),(12)(23)$ are independent and span the commutant; their Gram rank is five. The projectors can be formed as $P_+=\tfrac16\sum_{\sigma\in S_3}\sigma$, $P_{12}=(I+(12))/2$, $P_t=P_{12}-P_+$ and $P_s=I-P_{12}$. Substituting these into \eqref{eq:C} gives \eqref{eq:Cblock} and verifies $(C-\tfrac34\Id)(C-\tfrac{15}4\Id)=0$ on the entire five-element basis. The checker enumerates the seven tree cuts in Table~\ref{tab:tree} and explicitly multiplies their operators, accounting for the other five edges by their scalar convolution multipliers. As an auxiliary exact algebra test, at $(\alpha,q,r)=(2/3,1/2,1/3)$ the five eigenvalues are $(256,128,128,64,16)/6561$, and the cross element is $-16/19683$. Trace powers through order five in the Gram-corrected five-dimensional matrix agree exactly with these eigenvalues. These three rational parameters are \emph{not} asserted to arise from a common Wilson coupling; the actual coupling certificate is Proposition~\ref{prop:mag}.
+
+\paragraph{Interpretation.}
+The obstruction rules out automatically extending the two-face scalar positive transition description to the full cube by replacing multiplicity coherences with diagonal probabilities, or by assuming the indicated positive Fourier matrix cone is invariant. Hilbert-space positivity remains intact, as \eqref{eq:cubespec} and \eqref{eq:transfer} explicitly show. The negative cross matrix element is not a negative transfer eigenvalue or a failure of reflection positivity. The result holds for this isolated finite cube, with all face couplings equal but anisotropic in time and space in Proposition~\ref{prop:mag}. It proves no sign statement at $\beta_s=\beta_t\to\infty$ and no uniform magnetic-perturbation bound at increasing volume. All chosen cycles are contractible in the cube complex; no nontrivial winding sector was used.
+
+\section{A sharp-normalizer comparison and its group dependence}\label{sec:so3}
+For fundamental $\SU(2)$, substitution $u=b(1-x)$ in the Haar integral gives
+\begin{equation}\label{eq:zsu}
+ b^{3/2}z_b=\frac2\pi\int_0^{2b}e^{-u}u^{1/2}(2-u/b)^{1/2}\dd u.
+\end{equation}
+The integrand on its support and the interval increase with $b$; the limit is finite and positive. Since $z_b$ decreases, for $0<c<1$,
+\begin{equation}\label{eq:sharp}
+ 1\le z_{cb}/z_b\le c^{-3/2},
+\end{equation}
+and the upper constant is asymptotically sharp. The one-link order is also exact: for $\nu>-1/2$, the integral representation of $b^{-\nu}I_\nu(b)$ \cite[10.32.2, 10.29.2]{DLMF} gives $I_{\nu+1}/I_\nu$ as the mean of $x$ under the density proportional to $e^{bx}(1-x^2)^{\nu-1/2}$ on $[-1,1]$. Its derivative is the variance, strictly positive. Each $k_n$ in \eqref{eq:kn} is the product of these increasing positive ratios for $\nu=1,\dots,n$. Therefore $K_{b'}\le K_b$ for $0<b'\le b$ as positive operators on the complete \emph{one-link} space. This neither gives pointwise kernel order nor implies monotonicity of the vacuum-normalized interacting spectral ratio; Theorem~\ref{thm:cert} illustrates the latter distinction. The posted checker samples this one-link comparison for $b=1,4,16,64$ and $1\le n\le32$ using floating arithmetic. The analytic argument, not those samples, proves the order and \eqref{eq:sharp}.
+
+\begin{proposition}[Defining $\SO(3)$ counterexample]\label{prop:so3}
+With the normalized defining-representation trace in the Wilson action, the central $\SO(3)$ normalizer $z^{\SO(3)}_b$ satisfies
+\[
+ \frac{z^{\SO(3)}_6}{z^{\SO(3)}_{12}}>3.041253539111,
+ \qquad
+ \frac{z^{\SO(3)}_{24}}{z^{\SO(3)}_{48}}>2.864410065384.
+\]
+Both bounds exceed $2^{3/2}$, so the sharp $\SU(2)$ constant at $c=1/2$ cannot be inferred from Lie-algebra dimension alone.
+\end{proposition}
+\begin{proof}
+Haar $\SO(3)$ is the pushforward of Haar $\SU(2)$ under its double cover. If $x$ is half the defining $\SU(2)$ trace of the lift, the defining $\SO(3)$ trace is $4x^2-1$. The potential is $4(1-x^2)/3$; it is independent of the lift sign. Put $t=4b/3$. Then
+\[
+ z^{\SO(3)}_b=e^{-t}\sum_{j\ge0}\frac{t^j}{j!}\frac{\mathrm{Cat}_j}{4^j},
+ \qquad \mathrm{Cat}_j=\frac1{j+1}\binom{2j}{j}.
+\]
+This follows from the semicircle moments \eqref{eq:radial} at $e=0$. The next-term ratio is $t(2j+1)/[2(j+1)(j+2)]$, decreasing in $j\ge0$ except that the first two are equal; hence \eqref{eq:remainder} gives a rational enclosure after it is below one. At $t=16,64$ divide the lower enclosure at $t/2$ by the upper one at $t$. With relative remainder tolerance $10^{-60}$ (or the recheck's $10^{-65}$) the ratios strictly exceed the displayed finite decimals. The squares of those exact decimal fractions are greater than $8$, giving the claimed strict comparison without numerical evaluation of $\sqrt2$.
+\end{proof}
+This is a small counterexample for a specific action representation, not a counterexample to group-dependent comparison constants. The later archive continuation on a weighted fusion graph supplies a root derivation for a group-dependent kernel comparison, still marked as awaiting independent review. It is not included as an established result here. The posted routine also checks 81 complete local fusion rows of the $\SU(3)$ defining-plus-dual representation: dimensions $(a+1)(b+1)(a+b+2)/2$, transitions to the admissible six fundamental-plus-dual neighbors with probability $d_{a'b'}/(6d_{ab})$, exact row sums and detailed balance, maximum degree 6 and sampled minimum $1/18$ (safe general local lower bound $1/36$ by dimension comparison). The boundary samples include neighbors outside the $0\le a,b\le8$ box. These exact local checks are ancillary; no finite sample certifies volume doubling, a Poincar\'e inequality or an all-scale Harnack theorem \cite{Delmotte}.
+
+\section{Source provenance, reproduction, and continuum boundary}\label{sec:repro}
+\subsection*{What was recovered and what was checked}
+The primary archival material is \texttt{research-state.txt}, version 48, 2,858,649 bytes, SHA-256
+\begin{quote}\small\ttfamily 2f97096804528b39baa4419ba6d5e81bb30d516973b564fc0d1f78469590682f.
+\end{quote}
+All four selections are from its dated November 4, 2026 continuations, in the following order. Line numbers refer to the text snapshot just identified, not to the posted checker.
+\begin{center}\small
+\begin{tabular}{@{}p{0.19\linewidth}p{0.72\linewidth}@{}}
+\toprule
+Archive lines & Material retained and correction boundary\\
+\midrule
+11730--11757 & General positive-compression bound; the earlier noncommuting $3\times3$ example was a diagnostic, not a Wilson spectrum.\\
+11758--11866 & Isospectral transfer frame; isolated square, infinite tail and executed rational enclosures; odd plaquette labels distinguished from global center flux.\\
+11867--11969 & Complete two-face transfer with shared edge, rational theta-basis check and sign cycle; single electric-factor cone failure only.\\
+11970--12061 & All twelve cube edges and complete electric product; strictly positive magnetic witness supersedes the isolated-factor objection.\\
+12268--12381 & Fundamental $\SU(2)$ order and normalizer; exact $\SO(3)$ comparison; finite $\SU(3)$ row checks, not global Harnack.\\
+12382 onward & Later root fusion-graph audit retains group dependence and independent-review qualifications; excluded from the proved selection here.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The v14 handoff \texttt{Yang Mills.md}, the later source corrections in the conversation, the public TeX papers \cite{mixing,source}, and the posted \texttt{finite\_transfer\_checks.py} \cite{code} were compared for scope. The two existing papers do not contain the four certificates with their complete finite-operator derivations. Their stronger path estimates and six-staple source calculations are separate. In particular, the source companion's corrected positive-character Poisson normalization is not used in this paper's exact Bessel calculation. The earlier archived claims were labeled progress and awaiting independent review; the finite statements here are retained after reconstructing the arguments and replaying the listed exact checks, not simply because those claims appeared in the record.
+
+The complete original 148,107-byte file \texttt{direct\_harmonic\_probe\_20261103.py} was not independently retrievable in this session. The coordinator supplied its operation index and three verbatim original functions; the full cube routine and all four current check routines were read in the posted \texttt{finite\_transfer\_checks.py}. The isolated original modes were documented as
+{\small
+\begin{verbatim}
+python3 direct_harmonic_probe_20261103.py --single-plaquette-certificate
+python3 direct_harmonic_probe_20261103.py --two-face-fusion
+python3 direct_harmonic_probe_20261103.py --cube-electric-cone
+python3 direct_harmonic_probe_20261103.py --kernel-order-moments
+\end{verbatim}}
+The posted file runs the four groups by invoking \texttt{python3 finite\_transfer\_checks.py} on a system with its required Accelerate library; the original and posted binary-dependent entrypoints were not executed in this session. Rather than assert a byte-identical execution on another platform, the accompanying \texttt{replay\_finite\_transfer.py} is an explicitly separate portable reimplementation of the defining checks. Run
+\begin{quote}\small\ttfamily python3 replay\_finite\_transfer.py\end{quote}
+with Python 3 and SymPy, without Python's optimization flag (assertions are the checks). The default mode uses the fixed rational grid endpoints of Theorem~\ref{thm:cert}, so no numerical eigensolver is required. The optional \verb|--guess| mode uses NumPy solely for initial compressed eigenvalue guesses and verifies them by the same exact arithmetic. Both modes were executed successfully and their logs are supplied. All accepted intervals use exact integers and fractions; SymPy is used for exact Pauli and permutation matrix arithmetic. The recorded output reproduces the four full-space ratio and gap bounds, all four trace bounds, 30-state polynomial identities and row counts, the complete cube factors and spectrum, the negative rational coupling bound, both $\SO(3)$ lower bounds and the 81 local $\SU(3)$ rows. No original executable bytes or historic independent-agent runs are claimed to have been recovered or rerun. The posted floating one-link diagnostics are distinguished from the analytic argument in Section~\ref{sec:so3}; they are not required in the portable exact replay.
+
+\subsection*{Meaning at finite cutoff and the unresolved problem}
+The compact-group convolution, Clebsch--Gordan and quasicharacter identities, positive-transfer construction, min--max, and fraction-free elimination are classical ingredients. The useful additions preserved here are the concrete full-infinite-character enclosures, the specific complete-cube coefficient-cone obstruction with a certified positive magnetic coupling, and the exact action-dependent normalization test. We claim no established priority for these calculations. Together they clarify what may safely be implemented in a small-volume transfer solver, including tail error, shared-edge coupling and multiplicity information, and what signs and sector choices must not be assumed.
+
+The full research objective is nontrivial quantum Yang--Mills theory on $\mathbb R^4$ with a positive physical mass gap for each compact simple gauge group \cite{JW}. The archive uses the attributed OpenAI October 28, 2026 construction and the November 10 working-group assessment as external existence input \cite{October,assessment}; the present paper does not reprove or certify that construction. Its order of limits is fixed physical volume, mesh removal, prescribed volume refinement and selected physical phase, followed by late physical time. A spectral route would need an estimate such as $r_{P(a,L)}+\epsilon(a,L)\le e^{-a_t m_*}$ for some $m_*>0$ and the actual growing full spatial transfer, with uniformity and physical-sector/continuum identification justified through those limits. The isolated square table supplies neither the full-lattice compressed ratios nor the needed shrinking tail errors over all links. The cube obstruction refutes an auxiliary coefficient-cone strategy, not existence or mass gap. The remaining cutoff- and volume-uniform interacting neutral-sector infrared contraction is unresolved.
+
+\section*{AI-use disclosure}
+The historical calculations and original diagnostics were developed with OpenAI ChatGPT in the research project. OpenAI ChatGPT reconstructed the proofs, performed the source comparison, wrote this manuscript and implemented and executed the portable arithmetic replay. The contact byline is email-only. Exact arithmetic checks are not Lean formalization, human peer review, or independent publication validation; none is claimed. No new mass-gap research or external posting was undertaken for this recovery paper.
+
+\begin{thebibliography}{99}\small
+\bibitem{Wilson} K. G. Wilson, Confinement of quarks, \emph{Phys. Rev. D} \textbf{10} (1974), 2445--2459. \href{https://doi.org/10.1103/PhysRevD.10.2445}{doi:10.1103/PhysRevD.10.2445}.
+\bibitem{Luscher} M. L\"uscher, Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories, \emph{Commun. Math. Phys.} \textbf{54} (1977), 283--292. \href{https://doi.org/10.1007/BF01614090}{doi:10.1007/BF01614090}.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, modified Bessel functions: \href{https://dlmf.nist.gov/10.25.E2}{10.25.2} (series), \href{https://dlmf.nist.gov/10.29.E1}{10.29.1}, \href{https://dlmf.nist.gov/10.29.E2}{10.29.2} (recurrences), and \href{https://dlmf.nist.gov/10.32.E2}{10.32.2} (integral).
+\bibitem{Bareiss} E. H. Bareiss, Sylvester's identity and multistep integer-preserving Gaussian elimination, \emph{Math. Comp.} \textbf{22} (1968), 565--578. \href{https://doi.org/10.1090/S0025-5718-1968-0226829-0}{doi:10.1090/S0025-5718-1968-0226829-0}.
+\bibitem{JR} P. D. Jarvis and G. Rudolph, Spin chain techniques for angular momentum quasicharacters (2024), \href{https://arxiv.org/abs/2407.01066}{arXiv:2407.01066}, Sec.~4.2 and Appendix A (two-holonomy product coefficients).
+\bibitem{center} D. Gaiotto, A. Kapustin, N. Seiberg and B. Willett, Generalized global symmetries, \emph{JHEP} 02 (2015), 172, \href{https://arxiv.org/abs/1412.5148}{arXiv:1412.5148}, Sec.~4.2.
+\bibitem{Delmotte} T. Delmotte, Parabolic Harnack inequality and estimates of Markov chains on graphs, \emph{Rev. Mat. Iberoamericana} \textbf{15} (1999), 181--232. \href{https://ems.press/content/serial-article-files/37954?nt=1}{Theorem 1.7 and weighted graph hypotheses}.
+\bibitem{mixing} \emph{Uniform conditional Haar mixing in Wilson lattice gauge theory: Quantitative path estimates and limits of spatial-shift mass diagnostics}, project manuscript, 2 December 2026. \href{https://github.com/cosmosgeek0/Yang-Mills/blob/main/Yang_Mills_conditional_mixing.tex}{Public TeX}.
+\bibitem{source} \emph{Wilson-link source and positive-character truncation: A short companion to conditional Haar mixing}, project manuscript, 11 December 2026. \href{https://github.com/cosmosgeek0/Yang-Mills/blob/main/yang-mills-wilson-source-companion.tex}{Public TeX}.
+\bibitem{code} Project finite-transfer checker, \href{https://github.com/cosmosgeek0/Yang-Mills/blob/main/finite_transfer_checks.py}{\texttt{finite\_transfer\_checks.py}}, read 11 December 2026, especially functions \texttt{single\_plaquette\_certificate}, \texttt{two\_face\_fusion\_check}, \texttt{cube\_electric\_cone\_check}, \texttt{kernel\_order\_moment\_check}.
+\bibitem{JW} A. Jaffe and E. Witten, \emph{Quantum Yang--Mills Theory}, Clay Mathematics Institute problem description. \url{https://www.claymath.org/millennium/yang-mills-the-mass-gap/}.
+\bibitem{October} OpenAI, Wilson-scaling existence construction, 28 October 2026 (attributed external input). \url{https://github.com/yang-mills-group/OpenAI-YM-20261028}.
+\bibitem{assessment} Yang--Mills Working Group, assessment of the October construction, 10 November 2026. \url{https://github.com/yang-mills-group/YM}.
+\end{thebibliography}
+\end{document}
