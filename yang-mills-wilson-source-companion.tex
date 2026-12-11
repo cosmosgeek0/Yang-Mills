@@ -1,0 +1,325 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\dd}{\,\mathrm d}
+\title{Wilson-link source and positive-character truncation:\\[-2pt]\large A short companion to conditional Haar mixing}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{11 December 2026}
+\renewcommand{\ttdefault}{\rmdefault}
+\setlength{\emergencystretch}{4em}
+\hypersetup{pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We recover three finite-cutoff calculations omitted from the public manuscript
+\emph{Uniform conditional Haar mixing in Wilson lattice gauge theory}:
+(i) the exact six-staple source and its gauge-covariant optimization defect;
+(ii) a finite, nonnegative-character approximation to each Wilson plaquette factor,
+with a volume-explicit total-variation bound and a correction to the historical
+normalization; and (iii) an explicit weak-coupling family of gauge-inequivalent
+six-staple environments showing that aligned conditional laws can converge while
+conditionally centered, coupling-rescaled plaquette sources do not.
+These are direct compact-group and Laplace calculations, with a quantitative
+counterexample to an invalid inference. We claim no independent priority for the
+classical ingredients, no new continuum field theorem, and no mass gap.
+\end{abstract}
+
+\section{Relationship to the public manuscript and scope}
+The public TeX at \url{https://github.com/cosmosgeek0/Yang-Mills}
+contains the main volume-uniform conditional path-density theorem, its Fisher-information
+proof, the SU(2) mixing-scale witness, conditional prediction, a restricted
+three-orientation twist theorem, and the correction for uncentered singlet channels.
+These results should \emph{not} be republished here. The present companion covers
+only separate source-level facts identified in the historical version-48
+\texttt{research-state.txt} and its later recovered-response corrections.
+All statements below are at a fixed finite four-dimensional Wilson lattice
+and use the \emph{original interacting measure}; no independent-staple law is assumed.
+
+Let $G$ be a compact matrix group with a faithful unitary representation
+$\rho:G\to U(d)$, normalized Haar measure, and
+\[
+ A(g)=d^{-1}\operatorname{Re}\Tr\rho(g),\qquad
+ V(g)=1-A(g),\qquad
+ w_\beta(g)=e^{-\beta V(g)}.
+\]
+We assume distinct plaquette edges and six plaquettes at an interior link
+(e.g. a four-dimensional periodic lattice with side lengths at least three).
+The normalized Wilson law is
+\[\dd\mu_\beta=Z_\beta^{-1}\prod_p w_\beta(U_p)\prod_e\dd U_e.\]
+All assertions for a compact disconnected group concern its actual faithful
+matrix representation; where Lie-algebra asymptotics are used below we specify
+connectedness and positive dimension.
+
+\section{Exact source and aligned defect}
+\begin{proposition}[Six-staple conditional law and defect]\label{p:staple}
+Fix all link variables except one link $U$ and choose oriented staple products
+$S_1,\ldots,S_6\in G$ so the incident plaquette traces are $A(US_i)$.
+Then exactly
+\begin{equation}\label{eq:heatbath}
+ \dd\mu_\beta(U\mid S)=\frac{\exp(\beta\sum_{i=1}^6 A(US_i))}
+ {\int_G\exp(\beta\sum_{i=1}^6 A(QS_i))\dd Q}\dd U.
+\end{equation}
+Put $M(S)=\max_{Q\in G}\sum_i A(QS_i)$ and
+$\delta(S)=6-M(S)$. For any fixed actual link value $U$,
+\begin{equation}\label{eq:defect}
+ 0\le\delta(S)\le\sum_{i=1}^6[1-A(US_i)],\qquad
+ 2d\,\delta(S)=\min_{Q\in G}\sum_{i=1}^6
+ \|\rho(QS_i)-I\|_{\mathrm{HS}}^2.
+\end{equation}
+For any pair $i,j$,
+\begin{equation}\label{eq:pair}
+ \delta(S)\ge\frac{1}{4d}\|\rho(S_i)-\rho(S_j)\|_{\mathrm{HS}}^2.
+\end{equation}
+The defect is invariant under simultaneous left multiplication of all
+staples by a group element and under their common conjugation, as induced
+by changing the link frame. In a translation-invariant periodic Wilson law,
+with $e_\beta=\E[1-A(U_p)]$,
+\begin{equation}\label{eq:averaged}
+ \E\delta(S)\le6e_\beta.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The six incident plaquette factors contain $U$ only through their
+oriented loops. Cyclic trace and $A(g^{-1})=A(g)$ give the conditional exponent.
+The first inequality in \eqref{eq:defect} evaluates the defining minimum
+at the actual $U$. Unitarity gives
+$\|\rho(g)-I\|_{\mathrm{HS}}^2=2d[1-A(g)]$.
+For any matrices $X,Y$, $\|X\|^2+\|Y\|^2\ge\frac12\|X-Y\|^2$;
+apply this to $\rho(QS_i)-I$ and $\rho(QS_j)-I$ and note left multiplication
+preserves Hilbert--Schmidt distance. Taking the minimum proves \eqref{eq:pair}.
+Replacing every $S_i$ by $HS_i$ is absorbed into the maximizing $Q$;
+conjugation invariance follows from the class function $A$.
+Finally take the expectation of the first inequality, using equality of the
+six plaquette expectations under lattice symmetries.
+\end{proof}
+
+\begin{proposition}[Elementary volume-uniform weak-coupling mean bound]
+\label{p:entropy}
+Suppose $G$ is a compact connected matrix Lie group of dimension $D>0$
+with faithful $\rho$, and consider a periodic four-dimensional lattice with
+$N_e=4N_s$ links and $N_p=6N_s$ plaquettes. For $\beta\ge2$,
+\begin{equation}\label{eq:entropy}
+ 0\le e_\beta\le \frac{D}{3}\frac{\log\beta}{\beta}
+ +\frac{C_{G,\rho}}{\beta},\qquad
+ \E\delta\le 6e_\beta,
+\end{equation}
+uniformly in $N_s$.
+\end{proposition}
+\begin{proof}
+For a fixed small identity neighborhood of geodesic radius $\beta^{-1/2}$,
+normalized Haar volume is at least $c\beta^{-D/2}$.
+Restrict \emph{every} link to that neighborhood. Each elementary plaquette
+then satisfies $V(U_p)\le C/\beta$; hence
+$\log Z_\beta\ge -(D/2)N_e\log\beta-CN_e$.
+Relative entropy with respect to product Haar gives
+$0\le D(\mu_\beta\|\mathrm{Haar}^{\otimes N_e})
+=-\beta N_p e_\beta-\log Z_\beta$.
+Use $N_e/N_p=2/3$. The defect estimate is Proposition~\ref{p:staple}.
+\end{proof}
+
+\section{Finite nonnegative-character approximation}
+\begin{proposition}[Correctly normalized Poisson truncation]\label{p:poisson}
+For any compact matrix group above, let $B(g)=\frac12[1+A(g)]\in[0,1]$,
+$\beta>0$, and $K\in\mathbb N$. Define
+\begin{equation}\label{eq:truncated}
+ w_{\beta,K}(g)=e^{-2\beta}\sum_{j=0}^K\frac{(2\beta B(g))^j}{j!}.
+\end{equation}
+This is a strictly positive central function with a finite character expansion
+whose irreducible character coefficients are nonnegative. Moreover
+\begin{equation}\label{eq:tail}
+ 0\le1-\frac{w_{\beta,K}(g)}{w_\beta(g)}
+ =\Pr\{\operatorname{Pois}(2\beta B(g))>K\}
+ \le\varepsilon_{\beta,K}:=\Pr\{\operatorname{Pois}(2\beta)>K\}.
+\end{equation}
+Equality in the last bound holds at $g=1$.
+Let $\mu_{\beta,K}$ denote the normalized finite-lattice measure with
+$N_p$ plaquette factors $w_{\beta,K}$. Then
+\begin{equation}\label{eq:tv}
+ \TV(\mu_{\beta,K},\mu_\beta)
+ \le1-(1-\varepsilon_{\beta,K})^{N_p}
+ \le N_p\varepsilon_{\beta,K}.
+\end{equation}
+If $K=\lceil C\beta\rceil$ with $C>2$, then
+\begin{equation}\label{eq:chernoff}
+ \varepsilon_{\beta,K}\le e^{-\beta I(C)},\qquad
+ I(C)=C\log(C/2)-C+2>0.
+\end{equation}
+Along $\beta(a)/\log(1/a)\to b>0$ and a fixed physical volume
+$N_p=O(a^{-4})$, choosing $bI(C)>4$ gives vanishing total variation in the
+\emph{fixed-volume mesh limit}. For observables with deterministic bound
+$|F_a|\le C_Fa^{-s}$, the sufficient condition is $bI(C)>4+s$.
+\end{proposition}
+\begin{proof}
+The normalized character $\chi_\rho/d$ is positive definite; so is its
+complex conjugate. Therefore
+$B=\frac12+\frac{1}{4d}(\chi_\rho+\chi_{\bar\rho})$
+has a finite nonnegative irreducible-character expansion. Pointwise products
+of positive-definite functions are positive definite; equivalently
+$B^j$ is the normalized character of a direct sum of tensor products with
+nonnegative multiplicities. Their positive finite linear combination
+\eqref{eq:truncated} has the asserted expansion. Its strict pointwise
+positivity follows from the $j=0$ term.
+Since $w_\beta=e^{-2\beta}e^{2\beta B}$, division gives exactly the Poisson
+cumulative probability. For the finite product of factors, the unnormalized
+Radon ratio $R=\prod_p w_{\beta,K}(U_p)/w_\beta(U_p)$ belongs to
+$[a,1]$, $a=(1-\varepsilon_{\beta,K})^{N_p}$. As
+$\dd\mu_{\beta,K}/\dd\mu_\beta=R/\E_{\mu_\beta}R\ge a$,
+we have $\TV\le1-a$. The Chernoff estimate is the standard optimized
+exponential Markov inequality at threshold $C\beta\ge2\beta$.
+Finally $N_p\varepsilon=O(a^{-4+bI(C)+o(1)})$, and the difference of
+expectations of a bounded complex observable is at most
+$2\|F\|_\infty\TV$.
+\end{proof}
+\begin{remark}[Historical normalization correction]
+The first recovered rendering used an $e^{-\beta}$ prefactor in
+\eqref{eq:truncated}; the correct prefactor is $e^{-2\beta}$.
+The erroneous expression differs by the constant $e^\beta$ per plaquette,
+so normalized lattice probability measures are unchanged, but the
+\emph{pointwise relative-error identity} is wrong without the correction.
+This correction was identified in the later recovered-response material.
+Positive-character truncation is a classical tensor/Poisson construction;
+no novelty claim is made. Its error is additive, not a relative estimate for
+renormalized reflection-positive Gram matrices.
+\end{remark}
+
+\section{Sharp failure of source convergence after gauge alignment}
+For the remaining calculation suppose $G$ is compact connected of
+positive dimension and $\rho$ is faithful. On the Lie algebra define
+$Q(X)=(2d)^{-1}\Tr[d\rho(X)^*d\rho(X)]$ and let
+$\langle\cdot,\cdot\rangle_Q$ be its polarization.
+
+\begin{proposition}[A vanishing defect with nonvanishing centered source discrepancy]
+\label{p:source}
+Fix $0\ne X\in\mathfrak g$ and $c\ne0$. Set
+$\theta_\beta=c/\sqrt\beta$, $T_\beta=\exp(\theta_\beta X)$, and consider
+six-staple configurations
+\[
+ S^A=(1,1,1,1,1,1),\qquad
+ S^B=(1,T_\beta,T_\beta,T_\beta,T_\beta,T_\beta).
+\]
+Their optimal defects satisfy
+\begin{equation}\label{eq:deltab}
+ \delta_A=0,\qquad
+ \beta\delta_B\longrightarrow\frac56 c^2Q(X).
+\end{equation}
+Put $v=5cX/6$. Under the respective conditional laws
+\eqref{eq:heatbath}, the scaled link coordinates for $A$ and the
+\emph{transported} coordinates $U_B=\exp(-v/\sqrt\beta)V_B$
+converge to the same centered Gaussian $Z$ on $\mathfrak g$ with density
+proportional to $e^{-6Q(Z)}$. After optimal transport, the two laws
+converge in total variation. Without transport their Hellinger affinity
+converges to $e^{-3Q(v)/2}<1$.
+
+For the local source $F_\beta(U,S_1)=\beta[1-A(US_1)]$, the transported
+source functions converge with their quadratic moments to
+$Q(Z)$ in configuration $A$, and $Q(Z-v)$ in configuration $B$.
+Their conditional means differ in the limit by $Q(v)>0$. When each source
+is centered under its own conditional law and the two are compared by
+these transported common coordinates, their squared $L^2$ discrepancy
+converges to
+\begin{equation}\label{eq:sourcegap}
+ \operatorname{Var}(2\langle Z,v\rangle_Q)=\frac{Q(v)}{3}>0.
+\end{equation}
+These are \emph{conditional-environment} counterexamples: they do not show
+that either environment has appreciable probability under the original
+interacting Wilson measure.
+\end{proposition}
+\begin{proof}
+Faithfulness makes $A(g)=1$ only at $g=1$, and its Hessian at identity is
+$-2Q$. Uniform compact-group Laplace estimates therefore localize the
+six-staple conditional laws near their unique weak-coupling maxima.
+For $U=\exp(Y/\sqrt\beta)$,
+\[
+ \sum_i[1-A(US_i)]
+ =\beta^{-1}[Q(Y)+5Q(Y+cX)]+O(\beta^{-3/2})
+\]
+uniformly for bounded $Y$; the quadratic form equals
+$6Q(Y+v)+(5/6)c^2Q(X)$. Minimization gives \eqref{eq:deltab}.
+After shifting to $Y+v=Z$, Laplace convergence holds in total variation
+in local coordinates, with polynomial moments by Gaussian tail domination.
+For untransported coordinates the limiting Gaussians have the same
+covariance and displacement $v$, so their affinity is
+$e^{-3Q(v)/2}$ (the full-group contribution outside the coordinates
+is exponentially small). The source limits follow by Taylor expansion;
+$\E Q(Z)=\dim G/12$ and
+$\operatorname{Var}(2\langle Z,v\rangle_Q)=Q(v)/3$.
+\end{proof}
+
+\paragraph{Exact SU(2) witness and executable check.}
+Choose the fundamental representation of $SU(2)$, set $Q(X)=1/2$,
+$c=1$, and identify group elements with unit quaternions. For
+$\theta=\beta^{-1/2}$ define
+\[
+\begin{aligned}
+ r&=\sqrt{26+10\cos\theta},&
+ \phi&=\operatorname{atan2}(5\sin\theta,1+5\cos\theta),\\
+ s&=\tfrac12\sqrt{74+70\cos\theta},&
+ Z(t)&=\frac{2I_1(t)}{t},\quad m(t)=\frac{I_2(t)}{I_1(t)}.
+\end{aligned}
+\]
+The \emph{exact} defect is $6-r$. The untransported Hellinger affinity is
+$Z(\beta s)/\sqrt{Z(6\beta)Z(\beta r)}$, converging to
+$e^{-25/48}$. The conditional source-mean difference $\E_BF_\beta-\E_AF_\beta$
+is
+\[
+ \beta\left[m(6\beta)-m(\beta r)\frac{1+5\cos\theta}{r}\right]
+ \longrightarrow\frac{25}{72}.
+\]
+Under the $B$-aligned law, the variance of the difference of the two
+transported source functions equals
+\begin{equation}\label{eq:su2var}
+ \begin{aligned}
+ &\beta^2\left[(1-\cos\phi)^2m'(\beta r)
+ +\sin^2\phi\frac{m(\beta r)}{\beta r}\right]
+ \longrightarrow\frac{25}{216},\\
+ &m'(t)=1-m(t)^2-\frac{3m(t)}t.
+ \end{aligned}
+\end{equation}
+Since the difference between centering under the $A$ law and under the
+$B$-aligned law vanishes in the limit, \eqref{eq:su2var} reproduces
+\eqref{eq:sourcegap}. The included Python certificate computes these
+finite-$\beta$ expressions using scaled Bessel functions, and checks
+finite-dimensional character/Poisson arithmetic separately.
+
+\section{Classification and the continuum boundary}
+The conditional law, gauge-covariant optimization, Hilbert--Schmidt identity,
+positive-character coefficients, Poisson tail, entropy comparison, and SU(2)
+Bessel integrals are \emph{direct classical facts} or elementary deductions,
+not a new Yang--Mills theorem. The explicit common-measure finite-volume
+error bound and the transported, centered source counterexample are
+\emph{proved combinations} of these facts retained here because they correct
+concrete unsuccessful near-cut arguments. They are not asserted to be novel
+relative to the mathematical literature.
+
+Neither $\E\delta=O((\log\beta)/\beta)$ nor the Poisson truncation
+controls the covariance of the \emph{renormalized} neutral insertion words at
+fixed physical time. The former is insufficient at the source scale $\beta\delta$;
+the latter is an additive total-variation approximation that does not compare
+small positive reflection-gram eigenvalues. Conditional-source discrepancies
+need not contribute to distant correlations after the retained/discarded
+orthogonal projections. A uniform exponential bound on the \emph{retained}
+interacting near-cut covariance, through fixed-volume mesh removal,
+selected-phase choice and subsequent volume refinement, is absent.
+The attributed October 2026 existence construction is treated as an external
+input, not reproved here; no complete positive physical mass-gap theorem
+is claimed. This note does not alter the public main manuscript's scope.
+
+\paragraph{Provenance and AI disclosure.}
+This companion was reconstructed and written with OpenAI ChatGPT assistance
+from the original project record, its later corrections, and the published conditional-mixing manuscript. Calculations
+were independently rederived algebraically and the displayed SU(2) formulas
+checked by the included executable script; that is \emph{not} human peer review
+or Lean formal verification. 
+\end{document}
